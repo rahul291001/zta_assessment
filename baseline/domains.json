@@ -1,0 +1,59 @@
+{
+ "version": "0.4.0",
+ "note": "Controls are grouped only by the seven Microsoft Zero Trust Assessment security areas (owner decisions 2026-12-02 and 2026-12-09). The D-codes survive only as stable prefixes inside control IDs; a control's area is set on the control itself and does not have to follow its prefix. D14 is a computed overall roll-up and owns no controls. new_control_prefix gives the ID prefix a new control in each area receives.",
+ "pillars": {
+  "identity": {"name": "Identity", "zta_pillar": "Identity", "status": "baseline"},
+  "devices": {"name": "Devices", "zta_pillar": "Devices", "status": "baseline"},
+  "network": {"name": "Network", "zta_pillar": "Network", "status": "baseline"},
+  "infrastructure": {"name": "Infrastructure", "zta_pillar": "Infrastructure", "status": "baseline"},
+  "data": {"name": "Data", "zta_pillar": "Data", "status": "baseline"},
+  "security_operations": {"name": "Security Operations", "zta_pillar": "SecOps", "status": "baseline"},
+  "ai": {"name": "AI", "zta_pillar": "AI", "status": "baseline"}
+ },
+ "domain_pillar": {
+  "D01": "identity",
+  "D02": "identity",
+  "D03": "identity",
+  "D04": "identity",
+  "D05": "devices",
+  "D06": "identity",
+  "D07": "identity",
+  "D08": "identity",
+  "D09": "identity",
+  "D10": "security_operations",
+  "D11": "identity",
+  "D12": "security_operations",
+  "D13": "data",
+  "D15": "network",
+  "D16": "infrastructure",
+  "D17": "ai"
+ },
+ "new_control_prefix": {
+  "identity": "D01",
+  "devices": "D05",
+  "network": "D15",
+  "infrastructure": "D16",
+  "data": "D13",
+  "security_operations": "D12",
+  "ai": "D17"
+ },
+ "domains": {
+  "D01": "Identity and Access Management",
+  "D02": "Authentication and MFA",
+  "D03": "Privileged Identity Management",
+  "D04": "Conditional Access",
+  "D05": "Device Identity and Device Compliance",
+  "D06": "Application Security and Permissions",
+  "D07": "Enterprise Applications and Multitenant / External Access",
+  "D08": "Identity Protection and Risk Management",
+  "D09": "Self-Service Password Reset",
+  "D10": "Logging, Monitoring and Audit",
+  "D11": "Token Protection and Session Security",
+  "D12": "Microsoft Defender and Security Operations",
+  "D13": "Information Protection and Data Security",
+  "D14": "Zero Trust Architecture and Security Posture (roll-up)",
+  "D15": "Network Security",
+  "D16": "Infrastructure and Cloud Security",
+  "D17": "AI and Agent Security"
+ }
+}

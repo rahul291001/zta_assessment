@@ -1,0 +1,21 @@
+# Limitations register
+
+> The current consolidated register, including L14–L19 added on 2026-12-02, is [ROADMAP_AND_LIMITATIONS.md](ROADMAP_AND_LIMITATIONS.md).
+
+Records every known limitation of the engine (G7 condition 5). Each entry says how it was found and what mitigates it. Rules are **not** tuned to make an entry disappear on one dataset.
+
+| # | Limitation | Found on | Effect | Mitigation / status |
+|---|---|---|---|---|
+| L1 | Population-scope rules (vacuous passes) match ZTA 3.1 English test titles | design review (D-010) | A new or renamed test title gets no vacuity inference | Falls back to `verified_config`; absence wording gets a `population_rule_review` flag (G7 condition 3); P7 warns when the version is not validated |
+| L2 | Validated on one real tenant only (the owner's small, unlicensed test tenant) | G7 | Behaviour on licensed tenants is evidenced only synthetically | Rich synthetic licensed-like reference dataset (D-032); real licensed validation PENDING data-owner authorisation |
+| L3 | Top 10 boundary is less stable when many controls deviate | rich synthetic export (2026-11-28) | Minimum Top 10 overlap across sensitivity variants is 0.67 (test tenant: 1.0), because coarse factor scales (3 risk levels × 3 tiers) create ties near the cut-off | Every run reports its own sensitivity (`always_in_top`, `boundary_items`); ties are declared. Any weight or scale change would need G2 approval |
+| L4 | A potential thematic group can contain a single control | rich synthetic export | The rule counts ≥2 deviating *tests*, which may sit in one control (e.g. TH-CONSENT). No scoring effect (potential groups are context only), but it reads oddly | Recorded. Changing the threshold is a correlation-rule change (G3) and is not made |
+| L5 | Correlation needs per-test logs | synthetic no-logs export | Without logs no configuration-object groups form; issues are ranked per control | Reported as `logs_absent` in compatibility.json |
+| L6 | Scale: 3,340 tests and 5,000 users take ~20 s end to end (original machine); **186–236 s on the 2026-12-02 development machine**, which fails the budget test | scale test | Acceptable for the prototype; sensitivity re-ranking and per-term redaction dominate | Budget test (<120 s) guards regressions. **Open**: the 2026-12-02 slowdown occurred both before and after the MVP redesign; cause not investigated |
+| L7 | Executive report is DOCX only | G7 | PDF needs conversion in Word | Accepted for the prototype |
+| L8 | Dashboard is a local prototype (per-session token, no user accounts) | G7 condition 8 | Not deployable publicly or on a shared network | Localhost-only binding, Host/Origin checks and a session token are enforced (R1/H1); no network deployment planned |
+| L9 | The synthetic generator's log assignment (one configuration object per domain) is artificial | design of the rich fixture | Correlation group sizes on synthetic data say nothing about real tenants | Synthetic results are used to test mechanisms, never as evidence about real posture |
+| L10 | Plain-text group or device names are redacted only when their entity export exists | R1 retest | names embedded in ZTA free text may remain unredacted (test tenant: no Group inventory) | **Deferred by the owner (2026-11-28)**. Disclosed: `redaction_incomplete` warning, dashboard banner, and the redaction statement in `about.csv`, XLSX and DOCX. Complete redaction is not claimed. Reassess with an authorised richer export |
+| L11 | Retrieval-error wording outside the versioned patterns becomes `verified_config` | review M3 | an unseen wording could still create a false confirmed deviation on another tenant or ZTA version | **Mitigated by M3** (evidence rules 0.2.0, `access_limited`): access, privilege, throttling and timeout wording plus structured Graph error codes are recognised. Wording outside the patterns remains possible; patterns are versioned, and new wording is added only with tests |
+| L12 | Only Python 3.14.6 is verified | M7 / owner 2026-11-28 | `requires-python >=3.11` is a packaging floor, not a tested claim | Do not claim 3.11-3.13 until tested (`docs/environment.md`) |
+| L13 | Production readiness not established | owner 2026-11-28 | the MVP is complete as a local prototype only | No production deployment, user accounts or hosted service; licensed/customer validation pending |

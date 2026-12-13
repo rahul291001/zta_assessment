@@ -1,0 +1,30 @@
+# Raw tenant data - never commit
+data/
+/ZeroTrustReport/
+/ZeroTrustReport.zip
+*.zip
+out/
+archive/handover-v0.1/baseline_assessment_draft.json
+archive/handover-v0.1/*.xlsx
+
+# Tooling
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+node_modules/
+.DS_Store
+__MACOSX/
+archive/handover-v0.1/export_catalogue_xlsx.py
+dashboard/dist/
+workspaces/
+
+# Generated reports and local files
+/assessment_report*.docx
+.env
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,725 @@
+{
+ "analysis_output_hashes": {
+  "baseline_assessment.json": "a9426a2cf5e677f072e5eb75bd9a9a5f7f6756322cb2d6fd65b4fe27e65e70e2",
+  "compatibility.json": "51da878b5c542632e696f40b7bef44fa72a26449daeae3e2db1a7883e593c358",
+  "correlation.json": "cad8562ccf40b34cdd225daf74b5f692cb44bd07570edce50586a00795174d59",
+  "coverage.json": "027a5de19d3d104e5385a837186f66b603b917fedabf689625ea258ba749116e",
+  "evidence_quality.json": "34009cacd8ca032d868f3f24b79fb093a33ea986cc7da6c4e8fec831eb251cae",
+  "findings_normalised.json": "380625e0ac764d90a6510f443a7fc00e55574ea1aa744596f96faaba32ff0a50",
+  "log_only_tests.json": "e8cf171983cf3959cd1166c685286fe292aff1aa80b8b6c99573798886bc64ab",
+  "manifest.json": "ffab8e5cd41c14e5ddd2a31470c26f0b2ff5caed26e0b4077210650ab01e995f",
+  "prioritisation.json": "86037683d59981aa91f30a4c62d029ec015be9fa3a23c7e444bfa7d809113c75",
+  "raw_inventory.json": "435029ccf78d331804e23dd3f54f3bcb0d5e3d2c89fbcd2d2871821a468d0834",
+  "recommendations.json": "7196d3e089d6f49b8c8d79a9ecb838ac38dd1ae5f5f30b154479c8c2a4c61f65",
+  "reconciliation.json": "69ee9c7febcb3ed8a13e769608e4c01641a1d5cf472bec36670728cd1537f71e",
+  "test_data_source_evidence.json": "58a7cbaf5fa00890deaef4695f22791aa60c6638bcfa16ad540c636164275f1b",
+  "test_data_sources.json": "c98838c3cd6c227a55064604569a9e7d7102a54ecc29c6ee222389544028ba58"
+ },
+ "by_evidence_state": {
+  "evaluated_fail": 34,
+  "evaluated_pass": 32,
+  "not_applicable": 3,
+  "not_assessed_licence": 200,
+  "not_assessed_not_implemented": 34,
+  "not_assessed_service_not_connected": 54,
+  "unable_to_determine": 2
+ },
+ "by_status": {
+  "Error": 1,
+  "Failed": 34,
+  "Investigate": 1,
+  "Passed": 32,
+  "Planned": 34,
+  "Skipped": 257
+ },
+ "catalogue_drift": {
+  "missing": 0,
+  "unknown": {
+   "evaluated": [],
+   "not_evaluated": []
+  }
+ },
+ "catalogue_version": "0.2.0",
+ "compatibility_warning_codes": {
+  "redaction_incomplete": 1
+ },
+ "compatible": true,
+ "controls": {
+  "ORB-D01-01": [
+   "Baseline deviation",
+   "confirmed",
+   "1/2"
+  ],
+  "ORB-D01-02": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D01-03": [
+   "Insufficient evidence",
+   "none",
+   "0/8"
+  ],
+  "ORB-D01-04": [
+   "Insufficient evidence",
+   "none",
+   "0/4"
+  ],
+  "ORB-D02-01": [
+   "Baseline compliant",
+   "partial",
+   "3/6"
+  ],
+  "ORB-D02-02": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D02-03": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D02-04": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D02-05": [
+   "Baseline deviation",
+   "confirmed",
+   "1/2"
+  ],
+  "ORB-D02-06": [
+   "Baseline deviation",
+   "confirmed",
+   "2/3"
+  ],
+  "ORB-D02-07": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D02-08": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D03-01": [
+   "Baseline compliant",
+   "partial",
+   "1/2"
+  ],
+  "ORB-D03-02": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D03-03": [
+   "Baseline deviation",
+   "confirmed",
+   "2/3"
+  ],
+  "ORB-D03-04": [
+   "Baseline compliant",
+   "partial",
+   "3/5"
+  ],
+  "ORB-D03-05": [
+   "Insufficient evidence",
+   "none",
+   "0/7"
+  ],
+  "ORB-D03-06": [
+   "Insufficient evidence",
+   "none",
+   "0/4"
+  ],
+  "ORB-D03-07": [
+   "Insufficient evidence",
+   "none",
+   "0/6"
+  ],
+  "ORB-D04-01": [
+   "Insufficient evidence",
+   "none",
+   "0/2"
+  ],
+  "ORB-D04-02": [
+   "Insufficient evidence",
+   "none",
+   "0/5"
+  ],
+  "ORB-D04-03": [
+   "Insufficient evidence",
+   "none",
+   "0/2"
+  ],
+  "ORB-D04-04": [
+   "Insufficient evidence",
+   "none",
+   "0/4"
+  ],
+  "ORB-D05-01": [
+   "Baseline deviation",
+   "confirmed",
+   "2/5"
+  ],
+  "ORB-D05-02": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D05-03": [
+   "Baseline deviation",
+   "confirmed",
+   "1/2"
+  ],
+  "ORB-D05-04": [
+   "Not applicable",
+   "n/a",
+   "0/0"
+  ],
+  "ORB-D05-05": [
+   "Insufficient evidence",
+   "none",
+   "0/7"
+  ],
+  "ORB-D05-06": [
+   "Insufficient evidence",
+   "none",
+   "0/2"
+  ],
+  "ORB-D05-07": [
+   "Insufficient evidence",
+   "none",
+   "0/3"
+  ],
+  "ORB-D05-08": [
+   "Insufficient evidence",
+   "none",
+   "0/8"
+  ],
+  "ORB-D05-09": [
+   "Insufficient evidence",
+   "none",
+   "0/6"
+  ],
+  "ORB-D06-01": [
+   "Baseline deviation",
+   "confirmed",
+   "3/3"
+  ],
+  "ORB-D06-02": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D06-03": [
+   "Baseline deviation",
+   "confirmed",
+   "6/8"
+  ],
+  "ORB-D06-04": [
+   "Baseline compliant",
+   "partial",
+   "3/4"
+  ],
+  "ORB-D06-05": [
+   "Baseline deviation",
+   "low_confidence",
+   "2/3"
+  ],
+  "ORB-D07-01": [
+   "Baseline deviation",
+   "low_confidence",
+   "2/2"
+  ],
+  "ORB-D07-02": [
+   "Baseline compliant",
+   "no_objects_in_scope",
+   "2/2"
+  ],
+  "ORB-D07-03": [
+   "Baseline compliant",
+   "no_objects_in_scope",
+   "1/1"
+  ],
+  "ORB-D07-04": [
+   "Baseline deviation",
+   "confirmed",
+   "2/3"
+  ],
+  "ORB-D07-05": [
+   "Baseline deviation",
+   "confirmed",
+   "1/2"
+  ],
+  "ORB-D07-06": [
+   "Baseline deviation",
+   "confirmed",
+   "2/3"
+  ],
+  "ORB-D07-07": [
+   "Baseline compliant",
+   "partial",
+   "3/8"
+  ],
+  "ORB-D08-01": [
+   "Insufficient evidence",
+   "none",
+   "0/4"
+  ],
+  "ORB-D08-02": [
+   "Insufficient evidence",
+   "none",
+   "0/7"
+  ],
+  "ORB-D09-01": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D09-02": [
+   "Insufficient evidence",
+   "none",
+   "0/4"
+  ],
+  "ORB-D10-01": [
+   "Baseline deviation",
+   "confirmed",
+   "2/4"
+  ],
+  "ORB-D10-02": [
+   "Insufficient evidence",
+   "none",
+   "0/4"
+  ],
+  "ORB-D10-03": [
+   "Insufficient evidence",
+   "none",
+   "0/16"
+  ],
+  "ORB-D10-04": [
+   "Insufficient evidence",
+   "none",
+   "0/4"
+  ],
+  "ORB-D11-01": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D11-02": [
+   "Insufficient evidence",
+   "none",
+   "0/2"
+  ],
+  "ORB-D11-03": [
+   "Insufficient evidence",
+   "none",
+   "0/1"
+  ],
+  "ORB-D11-04": [
+   "Insufficient evidence",
+   "none",
+   "0/2"
+  ],
+  "ORB-D12-01": [
+   "Insufficient evidence",
+   "none",
+   "0/11"
+  ],
+  "ORB-D12-02": [
+   "Insufficient evidence",
+   "none",
+   "0/11"
+  ],
+  "ORB-D12-03": [
+   "Insufficient evidence",
+   "none",
+   "0/13"
+  ],
+  "ORB-D12-04": [
+   "Insufficient evidence",
+   "none",
+   "0/4"
+  ],
+  "ORB-D12-05": [
+   "Insufficient evidence",
+   "none",
+   "0/3"
+  ],
+  "ORB-D13-01": [
+   "Insufficient evidence",
+   "none",
+   "0/13"
+  ],
+  "ORB-D13-02": [
+   "Insufficient evidence",
+   "none",
+   "0/3"
+  ],
+  "ORB-D13-03": [
+   "Insufficient evidence",
+   "none",
+   "0/9"
+  ],
+  "ORB-D13-04": [
+   "Insufficient evidence",
+   "none",
+   "0/9"
+  ],
+  "ORB-D15-01": [
+   "Unable to determine",
+   "none",
+   "0/14"
+  ],
+  "ORB-D15-02": [
+   "Unable to determine",
+   "none",
+   "0/16"
+  ],
+  "ORB-D15-03": [
+   "Insufficient evidence",
+   "none",
+   "0/25"
+  ],
+  "ORB-D15-04": [
+   "Insufficient evidence",
+   "none",
+   "0/7"
+  ]
+ },
+ "correlation_groups": [
+  [
+   "SC-AUTHENTICATIONMETHODSPOLICY",
+   "evidenced_shared_configuration",
+   [
+    "ORB-D02-03",
+    "ORB-D02-04",
+    "ORB-D02-05"
+   ]
+  ],
+  [
+   "SC-AUTHORIZATIONPOLICY",
+   "evidenced_shared_configuration",
+   [
+    "ORB-D01-01",
+    "ORB-D05-02",
+    "ORB-D06-01",
+    "ORB-D06-02",
+    "ORB-D07-04",
+    "ORB-D07-05",
+    "ORB-D09-01"
+   ]
+  ],
+  [
+   "SC-DEVICEREGISTRATIONPOLICY",
+   "evidenced_shared_configuration",
+   [
+    "ORB-D05-01",
+    "ORB-D05-03"
+   ]
+  ],
+  [
+   "TH-CONSENT",
+   "potential_common_weakness",
+   [
+    "ORB-D06-01",
+    "ORB-D06-02"
+   ]
+  ],
+  [
+   "TH-DEVICE-ADMIN",
+   "potential_common_weakness",
+   [
+    "ORB-D05-01",
+    "ORB-D05-02"
+   ]
+  ],
+  [
+   "TH-EXTERNAL",
+   "potential_common_weakness",
+   [
+    "ORB-D07-04",
+    "ORB-D07-05",
+    "ORB-D07-06",
+    "ORB-D11-01"
+   ]
+  ],
+  [
+   "TH-PASSWORD",
+   "potential_common_weakness",
+   [
+    "ORB-D02-06",
+    "ORB-D02-07"
+   ]
+  ]
+ ],
+ "evidence_basis": {
+  "21771": "no_objects_in_scope",
+  "21772": "no_objects_in_scope",
+  "21773": "no_objects_in_scope",
+  "21774": "verified_config",
+  "21775": "verified_config",
+  "21776": "verified_config",
+  "21777": "no_objects_in_scope",
+  "21780": "no_objects_in_scope",
+  "21782": "verified_config",
+  "21787": "verified_config",
+  "21790": "verified_config",
+  "21791": "verified_config",
+  "21792": "verified_config",
+  "21793": "verified_config",
+  "21802": "verified_config",
+  "21803": "verified_config",
+  "21804": "verified_config",
+  "21807": "verified_config",
+  "21809": "verified_config",
+  "21810": "verified_config",
+  "21811": "verified_config",
+  "21812": "verified_config",
+  "21813": "verified_config",
+  "21814": "verified_config",
+  "21822": "verified_config",
+  "21823": "verified_config",
+  "21824": "verified_config",
+  "21829": "verified_config",
+  "21836": "verified_config",
+  "21837": "verified_config",
+  "21838": "verified_config",
+  "21839": "verified_config",
+  "21840": "verified_config",
+  "21841": "verified_config",
+  "21842": "verified_config",
+  "21844": "weak_evidence",
+  "21846": "verified_config",
+  "21847": "not_applicable_environment",
+  "21848": "verified_config",
+  "21849": "verified_config",
+  "21850": "no_value_captured",
+  "21866": "verified_config",
+  "21867": "weak_evidence",
+  "21868": "no_objects_in_scope",
+  "21869": "no_objects_in_scope",
+  "21874": "no_evidence_captured",
+  "21877": "no_objects_in_scope",
+  "21885": "no_objects_in_scope",
+  "21886": "no_objects_in_scope",
+  "21888": "no_objects_in_scope",
+  "21889": "verified_config",
+  "21896": "verified_config",
+  "21953": "verified_config",
+  "21954": "verified_config",
+  "21955": "verified_config",
+  "21992": "no_objects_in_scope",
+  "22124": "verified_config",
+  "22128": "no_objects_in_scope",
+  "23183": "verified_config",
+  "24518": "no_objects_in_scope",
+  "24570": "not_applicable_environment",
+  "25393": "retrieval_error",
+  "25400": "retrieval_error",
+  "25405": "retrieval_error",
+  "25413": "retrieval_error",
+  "27000": "retrieval_error",
+  "27002": "retrieval_error",
+  "51001": "licence_limitation"
+ },
+ "log_only": 3,
+ "prioritisation": {
+  "correlated": {
+   "backup": [
+    [
+     "ORB-D10-01",
+     0.46,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D07-01",
+     0.43,
+     "unconfirmed_weak_evidence"
+    ],
+    [
+     "ORB-D06-05",
+     0.35,
+     "unconfirmed_weak_evidence"
+    ]
+   ],
+   "buckets": {
+    "backup_issue": 3,
+    "compliant_unproven": 14,
+    "compliant_verified": 16,
+    "evidence_gap_not_assessed": 272,
+    "evidence_gap_unable": 8,
+    "not_applicable": 3,
+    "outside_baseline": 22,
+    "top_issue": 24
+   },
+   "top": [
+    [
+     "SC-AUTHORIZATIONPOLICY",
+     1.242
+    ],
+    [
+     "SC-DEVICEREGISTRATIONPOLICY",
+     0.9632
+    ],
+    [
+     "ORB-D03-03",
+     0.875
+    ],
+    [
+     "SC-AUTHENTICATIONMETHODSPOLICY",
+     0.8675
+    ],
+    [
+     "ORB-D07-06",
+     0.86
+    ],
+    [
+     "ORB-D02-07",
+     0.56
+    ],
+    [
+     "ORB-D11-01",
+     0.56
+    ],
+    [
+     "ORB-D06-03",
+     0.5333
+    ],
+    [
+     "ORB-D02-06",
+     0.46
+    ]
+   ],
+   "top_statement": "Only 9 distinct issues qualify for the Top 10; the list is not padded."
+  },
+  "individual": {
+   "backup": [
+    [
+     "ORB-D09-01",
+     0.688,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-04",
+     0.56,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-07",
+     0.56,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D06-02",
+     0.56,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D11-01",
+     0.56,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D06-03",
+     0.5333,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-06",
+     0.46,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-01",
+     0.46,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-05",
+     0.38,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D07-01",
+     0.43,
+     "unconfirmed_weak_evidence"
+    ],
+    [
+     "ORB-D06-05",
+     0.35,
+     "unconfirmed_weak_evidence"
+    ]
+   ],
+   "buckets": {
+    "backup_issue": 12,
+    "compliant_unproven": 14,
+    "compliant_verified": 16,
+    "evidence_gap_not_assessed": 272,
+    "evidence_gap_unable": 8,
+    "not_applicable": 3,
+    "outside_baseline": 22,
+    "top_issue": 15
+   },
+   "top": [
+    [
+     "ORB-D06-01",
+     1.0
+    ],
+    [
+     "ORB-D03-03",
+     0.875
+    ],
+    [
+     "ORB-D01-01",
+     0.86
+    ],
+    [
+     "ORB-D05-02",
+     0.86
+    ],
+    [
+     "ORB-D05-03",
+     0.86
+    ],
+    [
+     "ORB-D07-06",
+     0.86
+    ],
+    [
+     "ORB-D02-03",
+     0.755
+    ],
+    [
+     "ORB-D07-04",
+     0.7
+    ],
+    [
+     "ORB-D07-05",
+     0.7
+    ],
+    [
+     "ORB-D05-01",
+     0.688
+    ]
+   ],
+   "top_statement": "Top 10: 10 issues."
+  }
+ },
+ "redundant_controls": [
+  "ORB-D10-01"
+ ],
+ "results_summary": {
+  "Baseline compliant": 11,
+  "Baseline deviation": 21,
+  "Insufficient evidence": 34,
+  "Not applicable": 1,
+  "Unable to determine": 2
+ },
+ "schema_profile": "zta-3.x",
+ "tests": 359
+}

@@ -1,0 +1,67 @@
+{
+ "id": "zta-3.x",
+ "description": "Microsoft Zero Trust Assessment report schema 3.x (validated on 3.1.0). Encodes every assumption the pipeline makes about the export, so that a new ZTA version is supported by adding a profile file, not by changing code.",
+ "zta_versions": {"min": "3.0.0", "max_exclusive": "4.0.0"},
+ "validated_zta_versions": ["3.1.0"],
+ "report": {
+  "tests_section": "Tests",
+  "version_field": "CurrentVersion",
+  "required_sections": ["Tests"],
+  "optional_sections": ["TestResultSummary", "TenantInfo", "ExecutedAt", "TenantId", "TenantName", "Domain", "Account", "CurrentVersion", "LatestVersion", "EndOfJson"],
+  "summary_section": "TestResultSummary",
+  "summary_counted_statuses": ["Passed", "Failed", "Error", "Investigate"]
+ },
+ "fields": {
+  "id": ["TestId"],
+  "status": ["TestStatus"],
+  "skip_code": ["TestSkipped"],
+  "skip_text": ["SkippedReason"],
+  "title": ["TestTitle"],
+  "description": ["TestDescription"],
+  "result": ["TestResult"],
+  "risk": ["TestRisk"],
+  "impact": ["TestImpact"],
+  "effort": ["TestImplementationCost"],
+  "licence": ["TestMinimumLicense"],
+  "pillar": ["TestPillar"],
+  "category": ["TestCategory"],
+  "sfi_pillar": ["TestSfiPillar"],
+  "tags": ["TestTags"],
+  "applies_to": ["TestAppliesTo"]
+ },
+ "required_fields": ["id", "status"],
+ "recommended_fields": ["title", "result", "risk", "pillar", "description", "skip_code"],
+ "status_vocabulary": {
+  "passed": "Passed", "failed": "Failed", "investigate": "Investigate", "error": "Error",
+  "skipped": "Skipped", "planned": "Planned"
+ },
+ "status_to_state": {
+  "Passed": "evaluated_pass", "Failed": "evaluated_fail",
+  "Investigate": "unable_to_determine", "Error": "unable_to_determine"
+ },
+ "not_implemented_statuses": ["Planned"],
+ "skip_codes": {
+  "exact": {
+   "UnderConstruction": "not_assessed_not_implemented",
+   "Planned": "not_assessed_not_implemented",
+   "NoCompatibleLicenseFound": "not_assessed_licence",
+   "NotApplicable": "not_applicable"
+  },
+  "prefix": {
+   "NotLicensed": "not_assessed_licence",
+   "NotConnected": "not_assessed_service_not_connected"
+  }
+ },
+ "value_vocabularies": {
+  "risk": {"high": "High", "medium": "Medium", "low": "Low"},
+  "impact": {"high": "High", "medium": "Medium", "low": "Low"},
+  "effort": {"high": "High", "medium": "Medium", "low": "Low"}
+ },
+ "logs": {
+  "directory": "logs",
+  "glob": "*/2-Tests/*.md",
+  "header": "^# Test:\\s*(?P<id>[^\\s]+)\\s*-\\s*(?P<title>.+?)\\s*$",
+  "skip": "Skipping test:\\s*(?P<reason>.+?)\\s*$",
+  "graph_url": "https://graph\\.microsoft\\.com/(?:v1\\.0|beta)/([^\\s|?'\";]+)"
+ }
+}

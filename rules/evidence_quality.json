@@ -1,0 +1,221 @@
+{
+ "version": "0.2.0",
+ "changelog": [{"version": "0.2.0", "date": "2026-11-28", "approval": "M3 approved with a new evidence category (owner, 2026-11-28)", "change": "Adds basis access_limited (EQ-ACCESS-LIMITED, EQ-ACCESS-ERROR-CODE, EQ-ACCESS-AMBIGUOUS) and extra retrieval wording (EQ-RETRIEVAL-LIMIT, EQ-SERVICE-ERROR-CODE). Existing rules and their precedence are unchanged."}, {"version": "0.1.1", "change": "ZTA 3.1 rule set (G1/G4 golden-validated)."}],
+ "validated_zta_versions": ["3.1.0"],
+ "description": "Deterministic evidence-quality rules for evaluated ZTA tests. Tenant-independent: patterns describe ZTA output wording and test semantics, never a specific tenant. Evaluated top to bottom per outcome group; first match wins.",
+ "text_rules": [
+  {
+   "id": "EQ-PLACEHOLDER",
+   "basis": "no_evidence_captured",
+   "applies_to": ["evaluated_fail", "evaluated_pass", "unable_to_determine"],
+   "field": "verdict",
+   "patterns": ["^%[A-Za-z]+%$"],
+   "note": "TestResult is an unfilled ZTA template placeholder; no evidence was captured."
+  },
+  {
+   "id": "EQ-RETRIEVAL-ERROR",
+   "basis": "retrieval_error",
+   "applies_to": ["evaluated_fail", "evaluated_pass", "unable_to_determine"],
+   "field": "verdict",
+   "patterns": [
+    "(?i)^unable to (retrieve|query|determine|read|get|access)\\b",
+    "(?i)^failed to (retrieve|query|get|read)\\b",
+    "(?i)failed due to an unexpected error",
+    "(?i)\\b(api error|insufficient permissions?)\\b",
+    "(?i)response status code does not indicate success"
+   ],
+   "note": "ZTA could not read the configuration ({signal}); the result is not evidence of configuration state."
+  },
+  {
+   "id": "EQ-HTTP-ERROR",
+   "basis": "retrieval_error",
+   "applies_to": ["evaluated_fail", "evaluated_pass", "unable_to_determine"],
+   "field": "raw",
+   "patterns": ["HTTP/\\d(?:\\.\\d)? (?:4|5)\\d\\d\\b", "(?i)HTTP status: (?:4|5)\\d\\d\\b"],
+   "note": "Raw result contains an HTTP error response ({signal}); configuration not read."
+  },
+  {
+   "id": "EQ-ACCESS-LIMITED",
+   "basis": "access_limited",
+   "applies_to": [
+    "evaluated_fail",
+    "evaluated_pass",
+    "unable_to_determine"
+   ],
+   "field": "verdict",
+   "certainty": "clear",
+   "patterns": [
+    "(?i)\\baccess (?:is |was )?denied\\b(?!\\s+(?:by|for|to|from|when signing)\\b)",
+    "(?i)\\binsufficient privileges? (?:to|for) (?:complete|perform|read|access|query|retrieve|call|execute)\\b",
+    "(?i)^(?:error:?\\s*)?insufficient privileges?\\b",
+    "(?i)\\bauthorization_requestdenied\\b",
+    "(?i)\\b(?:invalid|expired) authentication token\\b",
+    "(?i)\\b(?:invalidauthenticationtoken|expiredauthenticationtoken)\\b",
+    "(?i)\\b(?:caller|request|client|token|identity|principal) (?:is|was) not authori[sz]ed\\b",
+    "(?i)^(?:error:?\\s*)?(?:\\(?40[13]\\)?\\s*)?(?:unauthori[sz]ed|forbidden)\\s*(?:[.:(]|$)",
+    "(?i)\\b(?:request|requests|call|calls|query|queries|operation)\\b[^.\\n]{0,30}\\bthrottled\\b",
+    "(?i)\\bthrottling (?:error|limit (?:reached|exceeded))\\b",
+    "(?i)\\btoo many requests\\b"
+   ],
+   "note": "The assessment was refused or throttled when reading the configuration ({signal}); the result is not evidence of configuration state."
+  },
+  {
+   "id": "EQ-ACCESS-ERROR-CODE",
+   "basis": "access_limited",
+   "applies_to": [
+    "evaluated_fail",
+    "evaluated_pass",
+    "unable_to_determine"
+   ],
+   "field": "raw",
+   "certainty": "clear",
+   "patterns": [
+    "(?i)\"code\"\\s*:\\s*\"(?:Authorization_RequestDenied|Forbidden|Unauthorized|AccessDenied|InvalidAuthenticationToken|ExpiredAuthenticationToken|TooManyRequests)\""
+   ],
+   "note": "The raw result contains a structured Graph access error ({signal}); configuration not read."
+  },
+  {
+   "id": "EQ-RETRIEVAL-LIMIT",
+   "basis": "retrieval_error",
+   "applies_to": [
+    "evaluated_fail",
+    "evaluated_pass",
+    "unable_to_determine"
+   ],
+   "field": "verdict",
+   "patterns": [
+    "(?i)\\btimed out\\b",
+    "(?i)\\b(?:request|operation|call|query) timeout\\b",
+    "(?i)\\bservice (?:is |was )?(?:temporarily )?unavailable\\b",
+    "(?i)\\brequest (?:could not be|was not) completed\\b"
+   ],
+   "note": "ZTA could not complete the request ({signal}); the result is not evidence of configuration state."
+  },
+  {
+   "id": "EQ-SERVICE-ERROR-CODE",
+   "basis": "retrieval_error",
+   "applies_to": [
+    "evaluated_fail",
+    "evaluated_pass",
+    "unable_to_determine"
+   ],
+   "field": "raw",
+   "patterns": [
+    "(?i)\"code\"\\s*:\\s*\"(?:ServiceUnavailable|GatewayTimeout|RequestTimeout)\""
+   ],
+   "note": "The raw result contains a structured Graph service error ({signal}); configuration not read."
+  },
+  {
+   "id": "EQ-LICENCE-MESSAGE",
+   "basis": "licence_limitation",
+   "applies_to": ["evaluated_fail", "unable_to_determine"],
+   "field": "verdict",
+   "patterns": [
+    "(?i)does not have an? (?:active )?[^.]{0,60}licen[cs]e",
+    "(?i)cannot be enabled without (?:the |a )?licen[cs]e",
+    "(?i)\\bnot licensed\\b"
+   ],
+   "note": "ZTA attributes the failure to a missing licence ({signal}); it reflects licensing, not misconfiguration."
+  },
+  {
+   "id": "EQ-VALUE-NOT-CAPTURED",
+   "basis": "no_value_captured",
+   "applies_to": ["evaluated_fail", "unable_to_determine"],
+   "field": "verdict",
+   "patterns": ["(?i)\\btemplate not found\\b", "(?i)\\bvalue (?:was |is )?not (?:captured|available|returned)\\b"],
+   "note": "The result does not contain the configured value the test checks ({signal}); compliance cannot be judged."
+  },
+  {
+   "id": "EQ-ACCESS-AMBIGUOUS",
+   "basis": "access_limited",
+   "applies_to": [
+    "evaluated_fail",
+    "unable_to_determine"
+   ],
+   "field": "error_lines",
+   "certainty": "ambiguous",
+   "patterns": [
+    "(?i)\\baccess (?:is |was )?denied\\b(?!\\s+(?:by|for|to|from|when signing)\\b)",
+    "(?i)\\binsufficient privileges? (?:to|for) (?:complete|perform|read|access|query|retrieve|call|execute)\\b",
+    "(?i)^(?:error:?\\s*)?insufficient privileges?\\b",
+    "(?i)\\bauthorization_requestdenied\\b",
+    "(?i)\\b(?:invalid|expired) authentication token\\b",
+    "(?i)\\b(?:invalidauthenticationtoken|expiredauthenticationtoken)\\b",
+    "(?i)\\b(?:caller|request|client|token|identity|principal) (?:is|was) not authori[sz]ed\\b",
+    "(?i)^(?:error:?\\s*)?(?:\\(?40[13]\\)?\\s*)?(?:unauthori[sz]ed|forbidden)\\s*(?:[.:(]|$)",
+    "(?i)\\b(?:request|requests|call|calls|query|queries|operation)\\b[^.\\n]{0,30}\\bthrottled\\b",
+    "(?i)\\bthrottling (?:error|limit (?:reached|exceeded))\\b",
+    "(?i)\\btoo many requests\\b"
+   ],
+   "note": "Possible access limitation: an error line in the result reports ({signal}) while the verdict states a configuration result. It cannot be told whether the result reflects configuration, so it is treated as unable to determine (neither compliant nor a deviation)."
+  },
+  {
+   "id": "EQ-TARGET-ABSENT",
+   "basis": "weak_evidence",
+   "applies_to": ["evaluated_fail"],
+   "field": "raw",
+   "patterns": ["(?i)\\bnot found in (?:the |this )?tenant\\b"],
+   "note": "The object the control targets is not present in the tenant ({signal}); the deviation is nominal."
+  },
+  {
+   "id": "EQ-NOT-HYBRID",
+   "basis": "not_applicable_environment",
+   "applies_to": ["evaluated_pass"],
+   "field": "raw",
+   "patterns": [
+    "(?i)not (?:synchroni[sz]ed|synced) (?:to|with) an on-?premises",
+    "(?i)Hybrid Identity Status\\**\\s*:\\s*False",
+    "(?i)\\bnot a hybrid\\b"
+   ],
+   "note": "Passed because the tenant is not hybrid ({signal}); the control is not applicable, not proven configured.",
+   "corroborating_fact": {"fact": "users.on_premises_synced", "expected": 0}
+  }
+ ],
+ "flagged_objects_rule": {
+  "id": "EQ-FLAGGED-EXTERNAL",
+  "basis": "weak_evidence",
+  "applies_to": ["evaluated_fail"],
+  "name_column_pattern": "(?i)^(app(lication)?( name)?|display ?name|service principal|enterprise app(lication)?)$",
+  "note": "All {n} object(s) flagged by the test are service principals owned by another organisation (not customer-managed), per the raw ServicePrincipal export."
+ },
+ "populations": {
+  "applications": {"facts": ["applications.total", "tenant_overview.ApplicationCount"], "label": "app registrations"},
+  "customer_service_principals": {"facts": ["service_principals.customer_owned"], "label": "customer-owned enterprise applications / service principals"},
+  "all_service_principals": {"facts": ["service_principals.total"], "label": "service principals"},
+  "external_service_principals": {"facts": ["service_principals.externally_owned"], "label": "externally owned (e.g. Microsoft) service principals"},
+  "guests": {"facts": ["users.guests", "tenant_overview.GuestCount"], "label": "guest users"},
+  "devices": {"facts": ["devices.total", "tenant_overview.DeviceCount"], "label": "devices"},
+  "managed_devices": {"facts": ["tenant_overview.ManagedDeviceCount"], "label": "Intune-managed devices"},
+  "agents": {"facts": ["agents.total"], "label": "AI agent identities"}
+ },
+ "population_title_rules": [
+  {"population": "customer_service_principals", "pattern": "(?i)^enterprise applications\\b"},
+  {"population": "external_service_principals", "pattern": "(?i)^microsoft services applications\\b"},
+  {"population": "all_service_principals", "pattern": "(?i)^(service principals|workload identities)\\b"},
+  {"population": "applications", "pattern": "(?i)^(app registrations|applications|application certificates?(?: credentials)?|inactive applications)\\b"},
+  {"population": "applications", "pattern": "(?i)\\bmultitenant applications\\b|\\bADAL\\b"},
+  {"population": "guests", "pattern": "(?i)^(all guests|guests (?:don't|do not|are not|have a sponsor))\\b"},
+  {"population": "agents", "pattern": "(?i)^(agent identities|agents)\\b"},
+  {"population": "managed_devices", "pattern": "(?i)^(managed|intune[- ]managed) devices\\b"},
+  {"population": "devices", "pattern": "(?i)^(all )?devices\\b"}
+ ],
+ "population_overrides": {
+  "21824": {"population": null, "reason": "Checks Conditional Access session policy for guests (a policy setting), not a property of existing guest objects."}
+ },
+ "error_line_pattern": "(?im)^[ \\t>*_-]*(?:error|exception|message|details?)\\b[^:\\n]{0,20}:[^\\n]*$",
+ "absence_wording": "(?i)^(no|none of)\\b.*\\b(found|exist|configured)\\b|\\bwere not found\\b",
+ "conflict_topics": [
+  {
+   "id": "enterprise_app_owners",
+   "description": "Ownership of enterprise applications",
+   "title_patterns": ["(?i)enterprise applications", "(?i)\\bowners?\\b"],
+   "explanation": "Both tests assert ownership of enterprise applications but report opposite results; typically one test scopes customer-owned apps and the other includes externally owned apps."
+  },
+  {
+   "id": "sp_credentials",
+   "description": "Credentials on applications / service principals",
+   "title_patterns": ["(?i)service principals|applications", "(?i)credentials|secrets|certificates"],
+   "explanation": "Both tests assert credential hygiene on the same object family but report opposite results."
+  }
+ ]
+}

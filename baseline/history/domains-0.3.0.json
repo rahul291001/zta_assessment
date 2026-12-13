@@ -1,0 +1,49 @@
+{
+ "version": "0.3.0",
+ "note": "Controls are grouped by the Microsoft Zero Trust Assessment pillars (owner decision G1/G4, 2026-12-02). The D01-D15 codes are kept as stable sub-area identifiers (they are part of every control ID). D14 is a computed overall roll-up and owns no controls. AI/Agent Security is deferred: relevant ZTA tests are parked under FUT-AI and flagged.",
+ "pillars": {
+  "identity": {"name": "Identity", "zta_pillar": "Identity", "status": "baseline"},
+  "devices": {"name": "Devices", "zta_pillar": "Devices", "status": "baseline"},
+  "network": {"name": "Network", "zta_pillar": "Network", "status": "baseline"},
+  "infrastructure": {"name": "Infrastructure", "zta_pillar": "Infrastructure", "status": "not_covered", "note": "No baseline control yet: the ZTA 3.1 export contains a single Infrastructure test, which is mapped under Security Operations (D12)."},
+  "data": {"name": "Data", "zta_pillar": "Data", "status": "baseline"},
+  "security_operations": {"name": "Security Operations", "zta_pillar": "SecOps", "status": "baseline"},
+  "ai": {"name": "AI", "zta_pillar": "AI", "status": "deferred", "note": "AI and Agent Security is deferred (FUT-AI); not scored in the MVP."}
+ },
+ "domain_pillar": {
+  "D01": "identity",
+  "D02": "identity",
+  "D03": "identity",
+  "D04": "identity",
+  "D05": "devices",
+  "D06": "identity",
+  "D07": "identity",
+  "D08": "identity",
+  "D09": "identity",
+  "D10": "security_operations",
+  "D11": "identity",
+  "D12": "security_operations",
+  "D13": "data",
+  "D15": "network"
+ },
+ "domains": {
+  "D01": "Identity and Access Management",
+  "D02": "Authentication and MFA",
+  "D03": "Privileged Identity Management",
+  "D04": "Conditional Access",
+  "D05": "Device Identity and Device Compliance",
+  "D06": "Application Security and Permissions",
+  "D07": "Enterprise Applications and Multitenant / External Access",
+  "D08": "Identity Protection and Risk Management",
+  "D09": "Self-Service Password Reset",
+  "D10": "Logging, Monitoring and Audit",
+  "D11": "Token Protection and Session Security",
+  "D12": "Microsoft Defender and Security Operations",
+  "D13": "Information Protection and Data Security",
+  "D14": "Zero Trust Architecture and Security Posture (roll-up)",
+  "D15": "Network Security"
+ },
+ "future_domains": {
+  "FUT-AI": "AI and Agent Security (deferred; not scored in MVP)"
+ }
+}

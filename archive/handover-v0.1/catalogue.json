@@ -1,0 +1,1367 @@
+{
+ "catalogue_version": "0.1.0-draft",
+ "status": "DRAFT - pending review; no scoring defined yet",
+ "domain_architecture": {
+  "D01-D13": "Individual security domains",
+  "D14": "Roll-up: overall Zero Trust architecture / security posture, computed from D01-D13 and D15; owns no controls and duplicates none",
+  "D15": "Network Security (added domain)",
+  "future": "AI / Agent Security - deferred; relevant ZTA tests are captured under the closest existing domain and flagged 'future_ai_domain'"
+ },
+ "domains": {
+  "D01": "Identity and Access Management",
+  "D02": "Authentication and MFA",
+  "D03": "Privileged Identity Management",
+  "D04": "Conditional Access",
+  "D05": "Device Identity and Device Compliance",
+  "D06": "Application Security and Permissions",
+  "D07": "Enterprise Applications and Multitenant / External Access",
+  "D08": "Identity Protection and Risk Management",
+  "D09": "Self-Service Password Reset",
+  "D10": "Logging, Monitoring and Audit",
+  "D11": "Token Protection and Session Security",
+  "D12": "Microsoft Defender and Security Operations",
+  "D13": "Information Protection and Data Security",
+  "D14": "Zero Trust Architecture and Security Posture (roll-up)",
+  "D15": "Network Security"
+ },
+ "tier_definitions": {
+  "mandatory": "Fundamental protections whose absence commonly enables account or tenant compromise.",
+  "recommended": "Standard hardening expected in a reasonably secured tenant.",
+  "advanced": "Defence-in-depth, optional-product or add-on controls."
+ },
+ "controls": [
+  {
+   "id": "ORB-D01-01",
+   "domain": "D01",
+   "name": "Tenant creation restricted to authorised role",
+   "objective": "Prevent shadow tenants created outside organisational governance and visibility.",
+   "expected_state": "Non-privileged users cannot create tenants; tenant creation is limited to the Tenant Creator role.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21787"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": "A user who creates a tenant becomes its Global Administrator; unrestricted creation lets identity infrastructure exist outside governance."
+  },
+  {
+   "id": "ORB-D01-02",
+   "domain": "D01",
+   "name": "Cloud-native authentication without unnecessary federation",
+   "objective": "Reduce dependence on on-premises identity infrastructure for authentication.",
+   "expected_state": "Domains use cloud (managed) authentication; where directory sync exists it authenticates with an application identity.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Entra Connect"
+   ],
+   "direct": [
+    "21829",
+    "24570"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "Hybrid-sync sub-check applies only to tenants that synchronise an on-premises directory.",
+   "related_controls": [],
+   "rationale": "Federation and legacy sync accounts widen the attack surface relative to cloud authentication."
+  },
+  {
+   "id": "ORB-D02-01",
+   "domain": "D02",
+   "name": "Phishing-resistant and passwordless methods enabled",
+   "objective": "Make phishing-resistant authentication available and reduce password exposure.",
+   "expected_state": "FIDO2 security keys and passkeys are enabled for users; multiple passwordless methods reduce the password surface.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Authentication methods policy"
+   ],
+   "direct": [
+    "21838",
+    "21839",
+    "21889"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D03-01"
+   ],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D02-02",
+   "domain": "D02",
+   "name": "Weak authentication methods disabled",
+   "objective": "Remove authentication factors vulnerable to interception and SIM-swap.",
+   "expected_state": "SMS and voice call authentication methods are disabled in the Authentication methods policy.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Authentication methods policy"
+   ],
+   "direct": [
+    "21804"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D02-03",
+   "domain": "D02",
+   "name": "FIDO2 security key attestation enforced",
+   "objective": "Ensure only verified, genuine hardware keys can be registered.",
+   "expected_state": "Attestation is enforced in the FIDO2 authentication method configuration.",
+   "tier": "advanced",
+   "technologies": [
+    "Microsoft Entra ID",
+    "FIDO2"
+   ],
+   "direct": [
+    "21840"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D02-01"
+   ],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D02-04",
+   "domain": "D02",
+   "name": "Authenticator push notifications hardened against MFA fatigue",
+   "objective": "Help users recognise and report fraudulent sign-in prompts.",
+   "expected_state": "Microsoft Authenticator shows application name and geographic location, and the report-suspicious-activity setting is enabled.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Authenticator",
+    "Authentication methods policy"
+   ],
+   "direct": [
+    "21802",
+    "21841"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D02-05",
+   "domain": "D02",
+   "name": "Temporary Access Pass limited to one-time use",
+   "objective": "Limit the replay window of bootstrap credentials.",
+   "expected_state": "Temporary Access Pass is restricted to one-time use.",
+   "tier": "advanced",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Temporary Access Pass"
+   ],
+   "direct": [
+    "21846"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D02-06",
+   "domain": "D02",
+   "name": "Password attack resistance (banned passwords, smart lockout)",
+   "objective": "Resist password spray and guessing attacks.",
+   "expected_state": "A custom banned-password list is enforced (and on-premises password protection where hybrid); smart lockout threshold is 10 or fewer and duration is at least 60 seconds.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra Password Protection",
+    "Smart lockout"
+   ],
+   "direct": [
+    "21848",
+    "21847",
+    "21849",
+    "21850"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "On-premises password protection applies only to tenants synchronising an on-premises directory.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D02-07",
+   "domain": "D02",
+   "name": "Password expiration disabled",
+   "objective": "Avoid forced rotation that weakens password quality.",
+   "expected_state": "Password expiration is disabled for managed domains (rely on banned passwords and MFA instead).",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21811"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D02-08",
+   "domain": "D02",
+   "name": "Legacy MFA and SSPR policies migrated to Authentication Methods policy",
+   "objective": "Manage authentication methods centrally in the modern policy.",
+   "expected_state": "No legacy per-user MFA or SSPR method policies remain.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Authentication methods policy"
+   ],
+   "direct": [
+    "21803"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D09-01"
+   ],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D03-01",
+   "domain": "D03",
+   "name": "Privileged accounts use phishing-resistant authentication",
+   "objective": "Protect the highest-value identities against credential phishing.",
+   "expected_state": "All users in privileged roles have a phishing-resistant method registered.",
+   "tier": "mandatory",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21782"
+   ],
+   "related": [
+    "21838",
+    "21839"
+   ],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D02-01"
+   ],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D03-02",
+   "domain": "D03",
+   "name": "Privileged accounts are cloud-native",
+   "objective": "Prevent on-premises compromise from propagating to cloud administrators.",
+   "expected_state": "Standing and eligible privileged role holders are cloud-only identities.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21814"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D03-03",
+   "domain": "D03",
+   "name": "Global Administrator population minimised and resilient",
+   "objective": "Limit tenant-wide blast radius while retaining administrative continuity.",
+   "expected_state": "Global Administrators do not exceed eight, are not a disproportionate share of privileged assignments, and more than one exists for continuity.",
+   "tier": "mandatory",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21812",
+    "21813"
+   ],
+   "related": [
+    "21866"
+   ],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": "Expected-state wording draws on the ZTA thresholds (<=8, ratio) and the Entra recommendation 'Designate more than one global admin' captured in test 21866."
+  },
+  {
+   "id": "ORB-D03-04",
+   "domain": "D03",
+   "name": "Privileged roles not held by guests, workload identities or inactive applications",
+   "objective": "Keep privileged roles with accountable, governed principals.",
+   "expected_state": "No guests, workload identities or inactive applications hold privileged Entra roles.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "22128",
+    "21836",
+    "21771"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D07-07"
+   ],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D03-05",
+   "domain": "D03",
+   "name": "Privileged roles activated just-in-time through PIM",
+   "objective": "Eliminate standing privilege and add approval/audit to role activation.",
+   "expected_state": "Privileged role assignments are eligible (not permanent) and managed with Privileged Identity Management; Global Administrator activation requires approval.",
+   "tier": "mandatory",
+   "technologies": [
+    "Microsoft Entra ID P2 / Governance",
+    "PIM"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "21816",
+    "21876",
+    "21882",
+    "21817"
+   ],
+   "applicability_rule": "Requires Microsoft Entra ID P2 or Governance licence.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D04-01",
+   "domain": "D04",
+   "name": "Legacy authentication blocked",
+   "objective": "Close protocols that cannot perform MFA.",
+   "expected_state": "A Conditional Access policy blocks legacy authentication and no legacy-auth sign-ins occur.",
+   "tier": "mandatory",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "21796",
+    "21795"
+   ],
+   "applicability_rule": "Requires Microsoft Entra ID P1 for Conditional Access.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D04-02",
+   "domain": "D04",
+   "name": "Strong authentication enforced through Conditional Access",
+   "objective": "Ensure MFA/strong authentication is enforced by policy rather than left optional.",
+   "expected_state": "Privileged roles and all user sign-ins are covered by Conditional Access requiring strong authentication; the security-info registration page is protected.",
+   "tier": "mandatory",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "21783",
+    "21800",
+    "21806"
+   ],
+   "applicability_rule": "Requires Microsoft Entra ID P1 for Conditional Access.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D05-01",
+   "domain": "D05",
+   "name": "Local administrator accounts on devices are managed",
+   "objective": "Prevent shared/static local admin credentials and uncontrolled local admin rights.",
+   "expected_state": "Entra LAPS is enabled and local administrators on Entra-joined devices are governed through the device local administrator role.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Windows LAPS"
+   ],
+   "direct": [
+    "21953",
+    "21955"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "Relevant where Windows devices are Entra-joined; tenant device count is 0 in this export.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D05-02",
+   "domain": "D05",
+   "name": "BitLocker recovery key access restricted",
+   "objective": "Prevent users from retrieving recovery keys that bypass disk protection.",
+   "expected_state": "Non-administrator users cannot recover BitLocker keys for their owned devices.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "BitLocker"
+   ],
+   "direct": [
+    "21954"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D05-03",
+   "domain": "D05",
+   "name": "Device registration limits enforced",
+   "objective": "Limit unmanaged device sprawl per user.",
+   "expected_state": "Maximum devices per user is 10 or fewer.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21837"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D05-04",
+   "domain": "D05",
+   "name": "Endpoint privilege management deployed",
+   "objective": "Remove standing local admin rights through managed elevation.",
+   "expected_state": "Windows Endpoint Privilege Management is configured and assigned.",
+   "tier": "advanced",
+   "technologies": [
+    "Intune Suite (EPM)"
+   ],
+   "direct": [
+    "51001"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "Requires the Intune Suite add-on licence; ZTA reports the licence absent.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D05-05",
+   "domain": "D05",
+   "name": "Device compliance policies defined and enforced",
+   "objective": "Ensure only healthy, managed devices access resources.",
+   "expected_state": "Compliance policies protect each managed platform and Conditional Access blocks non-compliant devices.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Intune",
+    "Conditional Access"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "24541",
+    "24542",
+    "24543",
+    "24545",
+    "24547",
+    "24824"
+   ],
+   "applicability_rule": "Requires Intune licensing and enrolled devices.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D06-01",
+   "domain": "D06",
+   "name": "Application consent governed",
+   "objective": "Prevent illicit consent grants and uncontrolled third-party access to organisational data.",
+   "expected_state": "User consent is disabled or limited to verified publishers with low-risk permissions; an admin consent workflow is enabled; resource-specific consent is restricted.",
+   "tier": "mandatory",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Enterprise applications"
+   ],
+   "direct": [
+    "21776",
+    "21810",
+    "21809"
+   ],
+   "related": [
+    "21866"
+   ],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D10-01"
+   ],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D06-02",
+   "domain": "D06",
+   "name": "Application registration restricted to authorised users",
+   "objective": "Stop uncontrolled creation of applications and service principals.",
+   "expected_state": "Non-privileged users cannot register applications.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21807"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D06-03",
+   "domain": "D06",
+   "name": "Application credentials minimised, short-lived and policy-enforced",
+   "objective": "Reduce credential theft and long-lived secret risk.",
+   "expected_state": "An app management policy restricts secret/certificate use; applications avoid secrets; certificates are valid <=180 days and rotated; service principals carry no unmanaged credentials.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "App management policy"
+   ],
+   "direct": [
+    "21775",
+    "21772",
+    "21773",
+    "21992",
+    "21896",
+    "21774"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D06-04",
+   "domain": "D06",
+   "name": "Redirect URIs are safe",
+   "objective": "Prevent token interception through unsafe or abandoned redirect URIs.",
+   "expected_state": "No unsafe or dangling-domain redirect URIs on app registrations or service principals.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21885",
+    "21888",
+    "23183"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D06-05",
+   "domain": "D06",
+   "name": "Deprecated authentication libraries and modules retired",
+   "objective": "Remove unsupported components that bypass modern protections.",
+   "expected_state": "No ADAL usage and the legacy Azure AD PowerShell module is blocked.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21780",
+    "21844"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D07-01",
+   "domain": "D07",
+   "name": "Enterprise applications with high-privilege permissions have owners",
+   "objective": "Ensure accountable ownership for powerful application identities.",
+   "expected_state": "Enterprise applications holding high-privilege Graph permissions have owners (at least two recommended).",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Enterprise applications"
+   ],
+   "direct": [
+    "24518",
+    "21867"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "Meaningful only for applications the organisation owns or consents to; Microsoft first-party apps may legitimately lack tenant owners.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D07-02",
+   "domain": "D07",
+   "name": "Enterprise application access scoped",
+   "objective": "Limit who can reach applications and keep provisioning consistent.",
+   "expected_state": "Enterprise applications require explicit assignment or scoped provisioning; SSO apps that support provisioning have it configured.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Enterprise applications"
+   ],
+   "direct": [
+    "21869",
+    "21886"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D07-03",
+   "domain": "D07",
+   "name": "Multi-tenant applications protected by app instance property lock",
+   "objective": "Prevent tampering with multi-tenant application instances.",
+   "expected_state": "App instance property lock is configured for all multi-tenant applications.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "direct": [
+    "21777"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D07-04",
+   "domain": "D07",
+   "name": "External collaboration and guest invitations restricted",
+   "objective": "Contain who may be invited and from where.",
+   "expected_state": "Only authorised roles invite guests; invitations are limited to approved domains/tenants via allow or deny lists.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra External ID (B2B)"
+   ],
+   "direct": [
+    "21791",
+    "21822",
+    "21874"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D07-05",
+   "domain": "D07",
+   "name": "Guest directory access restricted",
+   "objective": "Prevent guests from enumerating directory objects.",
+   "expected_state": "Guest user access is restricted to properties and memberships of their own directory objects.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra External ID (B2B)"
+   ],
+   "direct": [
+    "21792"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D07-06",
+   "domain": "D07",
+   "name": "Cross-tenant access defaults restrict outbound collaboration; tenant restrictions v2 configured",
+   "objective": "Control data and identity flows to and from other tenants.",
+   "expected_state": "Default outbound cross-tenant settings are restrictive and a Tenant Restrictions v2 policy is configured.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra cross-tenant access settings",
+    "Tenant Restrictions v2"
+   ],
+   "direct": [
+    "21790",
+    "21793"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D07-07",
+   "domain": "D07",
+   "name": "Guest lifecycle governed",
+   "objective": "Keep guest presence accountable and minimal.",
+   "expected_state": "Guest self-service sign-up is disabled, every guest has a sponsor and guests own no applications.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra External ID (B2B)"
+   ],
+   "direct": [
+    "21823",
+    "21877",
+    "21868"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D08-01",
+   "domain": "D08",
+   "name": "Risk-based Conditional Access for user and sign-in risk",
+   "objective": "Automatically contain compromised accounts and risky sign-ins.",
+   "expected_state": "Policies restrict or require remediation for high-risk users and high-risk sign-ins.",
+   "tier": "mandatory",
+   "technologies": [
+    "Entra ID Protection",
+    "Conditional Access"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "21797",
+    "21799",
+    "21893"
+   ],
+   "applicability_rule": "Requires Microsoft Entra ID P2.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D08-02",
+   "domain": "D08",
+   "name": "Risk detections triaged",
+   "objective": "Ensure detections are reviewed and acted on.",
+   "expected_state": "Risky users, risky sign-ins and risky workload identities are triaged.",
+   "tier": "recommended",
+   "technologies": [
+    "Entra ID Protection"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "21864",
+    "21861",
+    "21863",
+    "21862",
+    "22659",
+    "21883"
+   ],
+   "applicability_rule": "Requires Microsoft Entra ID P2 (workload identity tests require Workload ID licensing).",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D09-01",
+   "domain": "D09",
+   "name": "Administrators blocked from self-service password reset",
+   "objective": "Prevent privileged accounts being reset through weaker self-service flows.",
+   "expected_state": "SSPR is not available to administrator accounts.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "SSPR"
+   ],
+   "direct": [
+    "21842"
+   ],
+   "related": [
+    "21803"
+   ],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D02-08",
+    "ORB-D03-01"
+   ],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D10-01",
+   "domain": "D10",
+   "name": "Microsoft Entra recommendations reviewed and addressed",
+   "objective": "Use Microsoft's own tenant posture signals to drive remediation.",
+   "expected_state": "High-priority and all active Entra recommendations are addressed.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra recommendations"
+   ],
+   "direct": [
+    "22124",
+    "21866"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D03-03",
+    "ORB-D06-01"
+   ],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D10-02",
+   "domain": "D10",
+   "name": "Entra logs routed to a monitoring platform",
+   "objective": "Retain and analyse identity logs for detection and investigation.",
+   "expected_state": "Diagnostic settings export all Microsoft Entra logs to a workspace/archive.",
+   "tier": "mandatory",
+   "technologies": [
+    "Azure Monitor",
+    "Microsoft Entra ID"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "21860"
+   ],
+   "applicability_rule": "Requires a connected Azure subscription/workspace; ZTA reports not connected.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D11-01",
+   "domain": "D11",
+   "name": "Guest sign-in sessions limited",
+   "objective": "Reduce the lifetime of external access sessions.",
+   "expected_state": "Conditional Access applies sign-in frequency to guests and external users.",
+   "tier": "recommended",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "direct": [
+    "21824"
+   ],
+   "related": [],
+   "unassessed": [],
+   "applicability_rule": "Requires Conditional Access (Microsoft Entra ID P1).",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D11-02",
+   "domain": "D11",
+   "name": "Token protection enforced",
+   "objective": "Mitigate token theft and replay.",
+   "expected_state": "Token protection Conditional Access policies are configured for sign-in activity.",
+   "tier": "advanced",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "21941",
+    "21786"
+   ],
+   "applicability_rule": "Requires Microsoft Entra ID P1.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D11-03",
+   "domain": "D11",
+   "name": "Privileged users have short-lived sign-in sessions",
+   "objective": "Limit the exposure window of privileged sessions.",
+   "expected_state": "Privileged users are subject to short sign-in frequency via Conditional Access.",
+   "tier": "recommended",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "21825"
+   ],
+   "applicability_rule": "Requires Microsoft Entra ID P1.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D12-01",
+   "domain": "D12",
+   "name": "Endpoint threat protection deployed",
+   "objective": "Detect and block malware and endpoint compromise.",
+   "expected_state": "Defender for Endpoint enrolment is enforced and Defender Antivirus policies (cloud protection, EDR block mode) are deployed.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Defender for Endpoint",
+    "Microsoft Defender Antivirus"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "24871",
+    "41060",
+    "24575",
+    "41059",
+    "41119"
+   ],
+   "applicability_rule": "Requires Defender for Endpoint / Intune licensing.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D12-02",
+   "domain": "D12",
+   "name": "Email and collaboration threat protection configured",
+   "objective": "Reduce phishing and malware delivery through email.",
+   "expected_state": "Anti-phishing, Safe Links, anti-malware, anti-spam and ZAP are configured per recommended settings.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Defender for Office 365",
+    "Exchange Online"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "41033",
+    "41032",
+    "41029",
+    "41034",
+    "41039"
+   ],
+   "applicability_rule": "Requires Exchange Online / Defender for Office 365; ZTA reports some checks not connected.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D13-01",
+   "domain": "D13",
+   "name": "Sensitivity labels deployed and enforced",
+   "objective": "Classify and protect sensitive information.",
+   "expected_state": "Sensitivity labels are enabled for SharePoint/OneDrive, a default label is configured and label downgrades require justification.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Purview Information Protection"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "35005",
+    "35017",
+    "35018"
+   ],
+   "applicability_rule": "Requires Microsoft Purview Information Protection licensing.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D13-02",
+   "domain": "D13",
+   "name": "Data loss prevention policies enabled",
+   "objective": "Prevent exfiltration of sensitive data.",
+   "expected_state": "DLP policies are enabled (with Adaptive Protection where licensed).",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Purview DLP"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "35030",
+    "35032"
+   ],
+   "applicability_rule": "Requires Microsoft Purview DLP licensing.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D15-01",
+   "domain": "D15",
+   "name": "Secure remote access through Entra Private Access configured",
+   "objective": "Replace broad network access with identity-aware, least-privilege access to private resources.",
+   "expected_state": "Quick Access is bound to a connector, private DNS/port 53 is handled for Private Access apps, Intelligent Local Access is configured, and connectors are healthy and redundant.",
+   "tier": "advanced",
+   "technologies": [
+    "Microsoft Entra Private Access (Global Secure Access)"
+   ],
+   "direct": [
+    "25393",
+    "25400",
+    "25405"
+   ],
+   "related": [],
+   "unassessed": [
+    "25466",
+    "25391",
+    "25392",
+    "25395",
+    "25481"
+   ],
+   "applicability_rule": "Optional product; applies only if the organisation uses Entra Private Access.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D15-02",
+   "domain": "D15",
+   "name": "Secure Internet Access traffic protection configured",
+   "objective": "Inspect and filter outbound web traffic and prevent data exfiltration.",
+   "expected_state": "Web content filtering blocks high-risk categories, TLS inspection certificates are valid, and file-transfer policies are defined.",
+   "tier": "advanced",
+   "technologies": [
+    "Microsoft Entra Internet Access (Global Secure Access)"
+   ],
+   "direct": [
+    "27000",
+    "27002",
+    "25413"
+   ],
+   "related": [],
+   "unassessed": [
+    "25407"
+   ],
+   "applicability_rule": "Optional product; applies only if the organisation uses Entra Internet Access.",
+   "related_controls": [],
+   "rationale": ""
+  },
+  {
+   "id": "ORB-D15-03",
+   "domain": "D15",
+   "name": "Perimeter protection for Azure workloads (firewall, WAF, DDoS)",
+   "objective": "Protect internet-facing and outbound workload traffic.",
+   "expected_state": "Azure Firewall IDPS in deny mode, WAF in prevention mode with managed rule sets, DDoS protection and diagnostic logging are enabled.",
+   "tier": "recommended",
+   "technologies": [
+    "Azure Firewall",
+    "Azure WAF",
+    "Azure DDoS Protection"
+   ],
+   "direct": [],
+   "related": [],
+   "unassessed": [
+    "25533",
+    "25539",
+    "25541",
+    "25543",
+    "26883",
+    "26884",
+    "25535"
+   ],
+   "applicability_rule": "Applies only to organisations running Azure network workloads; ZTA reports Azure not connected.",
+   "related_controls": [],
+   "rationale": ""
+  }
+ ],
+ "test_annotations": {
+  "21775": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21776": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21787": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21790": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21791": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21792": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21793": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21802": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21807": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21809": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21810": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21811": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21822": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21837": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21840": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21841": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21842": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21846": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21848": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21866": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21953": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21954": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21955": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21813": {
+   "basis": "verified_config",
+   "note": "Tenant has a single admin user holding 3 privileged roles; the ratio rule is distorted by a one-admin tenant. Corroborated by Entra recommendation 'only 1 global admin' (21866)."
+  },
+  "21824": {
+   "basis": "verified_config",
+   "note": "No Conditional Access policy targets guests. ZTA skipped 23 other P1 tests as NotLicensedEntraIDP1, so Conditional Access may be unavailable in this tenant."
+  },
+  "21844": {
+   "basis": "weak_evidence",
+   "note": "The Azure AD PowerShell enterprise app is not present in the tenant, so there is nothing to block; deviation is nominal."
+  },
+  "21867": {
+   "basis": "weak_evidence",
+   "note": "Only flagged app is 'Microsoft Graph Command Line Tools' (owned by another tenant); all listed permissions are read-only (*.Read.All) plus sign-in scopes. Conflicts with 24518 (all enterprise apps have owners)."
+  },
+  "21850": {
+   "basis": "no_value_captured",
+   "note": "Result states only 'Password rule settings template not found'; the lockout threshold value was not captured, so compliance cannot be judged."
+  },
+  "21874": {
+   "basis": "no_evidence_captured",
+   "note": "TestResult is the unfilled placeholder '%TestResult%'; ZTA captured no evidence."
+  },
+  "25393": {
+   "basis": "retrieval_error",
+   "note": "HTTP 403 retrieving Private Access forwarding profile; configuration not read."
+  },
+  "25413": {
+   "basis": "retrieval_error",
+   "note": "Global Secure Access API returned Forbidden; configuration not read."
+  },
+  "27000": {
+   "basis": "retrieval_error",
+   "note": "HTTP 403 retrieving filtering policies; configuration not read."
+  },
+  "27002": {
+   "basis": "retrieval_error",
+   "note": "HTTP 403 retrieving TLS inspection policies; configuration not read."
+  },
+  "51001": {
+   "basis": "licence_limitation",
+   "note": "ZTA states the tenant has no Intune Suite licence (EPM is an add-on); the failure reflects licensing, not misconfiguration."
+  },
+  "25400": {
+   "basis": "retrieval_error",
+   "note": "Unable to retrieve Private Access forwarding profile (API error or permissions)."
+  },
+  "25405": {
+   "basis": "retrieval_error",
+   "note": "HTTP 403 retrieving private networks; configuration not read."
+  },
+  "21774": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21782": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21803": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21804": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21812": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21814": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21823": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21829": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21838": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21839": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21849": {
+   "basis": "verified_config",
+   "note": "Value is the Microsoft default (60)."
+  },
+  "21889": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "22124": {
+   "basis": "verified_config",
+   "note": ""
+  },
+  "21836": {
+   "basis": "verified_config",
+   "note": "Raw export: 2 service-principal role assignments exist but neither maps to a privileged role definition."
+  },
+  "21896": {
+   "basis": "verified_config",
+   "note": "All 205 service principals in the raw export are externally owned (Microsoft first-party); none are customer-owned."
+  },
+  "23183": {
+   "basis": "verified_config",
+   "note": "Evaluated over service principals that are all externally owned."
+  },
+  "21771": {
+   "basis": "no_objects_in_scope",
+   "note": "Result text: no inactive applications with privileged roles; tenant ApplicationCount = 0."
+  },
+  "21772": {
+   "basis": "no_objects_in_scope",
+   "note": "Inferred: TenantOverview.ApplicationCount = 0 (result text does not say so)."
+  },
+  "21773": {
+   "basis": "no_objects_in_scope",
+   "note": "Inferred: TenantOverview.ApplicationCount = 0."
+  },
+  "21992": {
+   "basis": "no_objects_in_scope",
+   "note": "Inferred: TenantOverview.ApplicationCount = 0."
+  },
+  "21885": {
+   "basis": "no_objects_in_scope",
+   "note": "Inferred: TenantOverview.ApplicationCount = 0."
+  },
+  "21888": {
+   "basis": "no_objects_in_scope",
+   "note": "Inferred: TenantOverview.ApplicationCount = 0."
+  },
+  "21777": {
+   "basis": "no_objects_in_scope",
+   "note": "Result text: no multi-tenant apps found."
+  },
+  "21780": {
+   "basis": "no_objects_in_scope",
+   "note": "Result text: no ADAL applications found; tenant ApplicationCount = 0."
+  },
+  "21868": {
+   "basis": "no_objects_in_scope",
+   "note": "TenantOverview.GuestCount = 0."
+  },
+  "21877": {
+   "basis": "no_objects_in_scope",
+   "note": "Result text: no guest accounts found."
+  },
+  "22128": {
+   "basis": "no_objects_in_scope",
+   "note": "No guests exist (GuestCount = 0)."
+  },
+  "21869": {
+   "basis": "no_objects_in_scope",
+   "note": "Inferred: raw export has 0 customer-owned service principals (204 externally owned, 1 without owner)."
+  },
+  "21886": {
+   "basis": "no_objects_in_scope",
+   "note": "Inferred: raw export has 0 customer-owned service principals."
+  },
+  "24518": {
+   "basis": "no_objects_in_scope",
+   "note": "Inferred: 0 customer-owned service principals; result conflicts with 21867 which lists an ownerless enterprise app."
+  },
+  "21847": {
+   "basis": "not_applicable_environment",
+   "note": "Result text: tenant is not synchronised to an on-premises environment."
+  },
+  "24570": {
+   "basis": "not_applicable_environment",
+   "note": "Result text: Hybrid Identity Status = False."
+  }
+ }
+}

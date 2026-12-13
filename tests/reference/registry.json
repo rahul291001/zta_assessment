@@ -1,0 +1,56 @@
+{
+ "description": "Reference datasets for regression (P8). Every available dataset is re-run on every test run and compared with its expected summary. Expected summaries change only via scripts/update_reference.py --reason (logged in CHANGELOG.md).",
+ "datasets": [
+  {
+   "id": "ref-1-first-tenant",
+   "kind": "real",
+   "data_class": "test_tenant",
+   "description": "Owner's authorised Oreta test tenant export (ZTA 3.1.0, small unlicensed tenant).",
+   "source": "data/test_tenant/ZeroTrustReport.zip",
+   "source_sha256": "06adf3a7fb0ac3fca1249f4bc6f2117012292e6c6c9b43bdb343fc2e40a804f1",
+   "expected": "expected/ref-1-first-tenant.json"
+  },
+  {
+   "id": "syn-logs",
+   "kind": "synthetic",
+   "data_class": "synthetic",
+   "description": "Synthetic ZTA 3.9.0 export with logs (fictitious organisation).",
+   "generator": {"with_logs": true, "include_unknown": false},
+   "expected": "expected/syn-logs.json"
+  },
+  {
+   "id": "syn-logs-new-test",
+   "kind": "synthetic",
+   "data_class": "synthetic",
+   "description": "Synthetic export with a test unknown to the catalogue.",
+   "generator": {"with_logs": true, "include_unknown": true},
+   "expected": "expected/syn-logs-new-test.json"
+  },
+  {
+   "id": "syn-no-logs-new-test",
+   "kind": "synthetic",
+   "data_class": "synthetic",
+   "description": "Synthetic export without logs and with an unknown test.",
+   "generator": {"with_logs": false, "include_unknown": true},
+   "expected": "expected/syn-no-logs-new-test.json"
+  },
+  {
+   "id": "syn-rich-licensed-like",
+   "kind": "synthetic",
+   "data_class": "synthetic",
+   "description": "Synthetic licensed-like export (fictitious, ZTA 3.1.0): ~300 evaluated tests, D-025 promotion, full Top 10.",
+   "generator": {"kind": "rich", "seed": 42},
+   "expected": "expected/syn-rich-licensed-like.json"
+  },
+  {
+   "id": "ref-2-licensed-tenant",
+   "kind": "real",
+   "data_class": "customer",
+   "authorisation_ref": null,
+   "status": "PENDING - data-owner authorisation not yet confirmed; not processed",
+   "description": "Richer licensed export from a different tenant (G7 validation).",
+   "source": null,
+   "expected": null
+  }
+ ]
+}

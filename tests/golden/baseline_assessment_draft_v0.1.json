@@ -1,0 +1,5018 @@
+{
+ "catalogue_version": "0.1.0-draft",
+ "status": "DRAFT - pending review; no scoring defined yet",
+ "tenant_licence_inference": {
+  "basis": "Counts of tests ZTA itself skipped as not licensed; not confirmed from subscribedSkus (not in export).",
+  "skipped_not_licensed": {
+   "NotLicensedIntune": 32,
+   "NotLicensedEntraIDP1": 23,
+   "NotLicensedEntraIDP2": 10,
+   "NotLicensedEntraWorkloadID": 3
+  }
+ },
+ "controls": [
+  {
+   "id": "ORB-D01-01",
+   "domain": "D01",
+   "name": "Tenant creation restricted to authorised role",
+   "objective": "Prevent shadow tenants created outside organisational governance and visibility.",
+   "expected_state": "Non-privileged users cannot create tenants; tenant creation is limited to the Tenant Creator role.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "A user who creates a tenant becomes its Global Administrator; unrestricted creation lets identity infrastructure exist outside governance.",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21787"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21787",
+     "title": "Permissions to create new tenants is limited to the Tenant Creator role",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Non-privileged users are allowed to create tenants.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 320
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Restrict member users' default permissions",
+     "url": "https://learn.microsoft.com/entra/fundamentals/users-default-permissions",
+     "from_test": "21787"
+    },
+    {
+     "text": "Assign the Tenant Creator role",
+     "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+     "from_test": "21787"
+    },
+    {
+     "text": "Review tenant creation events",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/reference-audit-activities",
+     "from_test": "21787"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D01-02",
+   "domain": "D01",
+   "name": "Cloud-native authentication without unnecessary federation",
+   "objective": "Reduce dependence on on-premises identity infrastructure for authentication.",
+   "expected_state": "Domains use cloud (managed) authentication; where directory sync exists it authenticates with an application identity.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Entra Connect"
+   ],
+   "rationale": "Federation and legacy sync accounts widen the attack surface relative to cloud authentication.",
+   "applicability_rule": "Hybrid-sync sub-check applies only to tenants that synchronise an on-premises directory.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21829",
+     "24570"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 2
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed. Rule: Hybrid-sync sub-check applies only to tenants that synchronise an on-premises directory.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21829",
+     "title": "Use cloud authentication",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "All domains are using cloud authentication.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 238
+    },
+    {
+     "test_id": "24570",
+     "title": "Entra Connect Sync is configured with Service Principal Credentials",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "not_applicable",
+     "evidence_basis": "not_applicable_environment",
+     "evidence_note": "Result text: Hybrid Identity Status = False.",
+     "observed_summary": "Microsoft Entra Connect uses service principal authentication (application identity).",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 298
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Migrate from federation to cloud authentication like Microsoft Entra Password hash synchronization (PHS)",
+     "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/migrate-from-federation-to-cloud-authentication",
+     "from_test": "21829"
+    },
+    {
+     "text": "Configure service principal authentication for Entra Connect",
+     "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/authenticate-application-id?tabs=default&wt.mc_id=zerotrustrecommendations_automation_content_cnl_csasci#onboard-to-application-based-authentication",
+     "from_test": "24570"
+    },
+    {
+     "text": "Remove legacy Directory Synchronization Accounts",
+     "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/authenticate-application-id?tabs=default&wt.mc_id=zerotrustrecommendations_automation_content_cnl_csasci#remove-a-legacy-service-account",
+     "from_test": "24570"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D02-01",
+   "domain": "D02",
+   "name": "Phishing-resistant and passwordless methods enabled",
+   "objective": "Make phishing-resistant authentication available and reduce password exposure.",
+   "expected_state": "FIDO2 security keys and passkeys are enabled for users; multiple passwordless methods reduce the password surface.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Authentication methods policy"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D03-01"
+   ],
+   "assessment_mapping": {
+    "direct": [
+     "21838",
+     "21839",
+     "21889"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 3
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21838",
+     "title": "Security key authentication method enabled",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Security key authentication method is enabled for your tenant, providing hardware-backed phishing-resistant authentication.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 121
+    },
+    {
+     "test_id": "21839",
+     "title": "Passkey authentication method enabled",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Passkey authentication method is enabled and configured for users in your tenant.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 77
+    },
+    {
+     "test_id": "21889",
+     "title": "Reduce the user-visible password surface area",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Your organization has implemented multiple passwordless authentication methods reducing password exposure.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 148
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Enable FIDO2 security key authentication method",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-enable-passkey-fido2",
+     "from_test": "21838"
+    },
+    {
+     "text": "Manage authentication methods",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage",
+     "from_test": "21838"
+    },
+    {
+     "text": "plan a phishing-resistant passwordless authentication deployment",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication",
+     "from_test": "21839"
+    },
+    {
+     "text": "Configure Windows Hello for Business",
+     "url": "https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/",
+     "from_test": "21889"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D02-02",
+   "domain": "D02",
+   "name": "Weak authentication methods disabled",
+   "objective": "Remove authentication factors vulnerable to interception and SIM-swap.",
+   "expected_state": "SMS and voice call authentication methods are disabled in the Authentication methods policy.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Authentication methods policy"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21804"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21804",
+     "title": "Weak authentication methods are disabled",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "SMS and voice calls authentication methods are disabled in the tenant.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 341
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Deploy authentication method registration campaigns to encourage stronger methods",
+     "url": "https://learn.microsoft.com/graph/api/authenticationmethodspolicy-update?view=graph-rest-beta&preserve-view=true&wt.mc_id=zerotrustrecommendations_automation_content_cnl_csasci",
+     "from_test": "21804"
+    },
+    {
+     "text": "Disable authentication methods",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage",
+     "from_test": "21804"
+    },
+    {
+     "text": "Disable phone-based methods in legacy MFA settings",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/howto-mfa-mfasettings",
+     "from_test": "21804"
+    },
+    {
+     "text": "Deploy Conditional Access policies using authentication strength",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strength-how-it-works",
+     "from_test": "21804"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D02-03",
+   "domain": "D02",
+   "name": "FIDO2 security key attestation enforced",
+   "objective": "Ensure only verified, genuine hardware keys can be registered.",
+   "expected_state": "Attestation is enforced in the FIDO2 authentication method configuration.",
+   "tier": "advanced",
+   "technologies": [
+    "Microsoft Entra ID",
+    "FIDO2"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D02-01"
+   ],
+   "assessment_mapping": {
+    "direct": [
+     "21840"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21840",
+     "title": "Security key attestation is enforced",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Security key attestation is not enforced, allowing unverified or potentially compromised security keys to be registered.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 69
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Enable attestation enforcement through the Authentication methods policy configuration",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-enable-passkey-fido2",
+     "from_test": "21840"
+    },
+    {
+     "text": "Configure approved list of security keys by Authenticator Attestation Globally Unique Identifier (AAGUID)",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-hardware-vendor",
+     "from_test": "21840"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D02-04",
+   "domain": "D02",
+   "name": "Authenticator push notifications hardened against MFA fatigue",
+   "objective": "Help users recognise and report fraudulent sign-in prompts.",
+   "expected_state": "Microsoft Authenticator shows application name and geographic location, and the report-suspicious-activity setting is enabled.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Authenticator",
+    "Authentication methods policy"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21802",
+     "21841"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 2
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "2 of 2 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export.",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "21802",
+     "title": "Microsoft Authenticator app shows sign-in context",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Microsoft Authenticator notifications lack sign-in context.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 145
+    },
+    {
+     "test_id": "21841",
+     "title": "Microsoft Authenticator app report suspicious activity setting is enabled",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Authenticator app report suspicious activity is [not enabled](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/AuthenticationMethodsMenuBlade/~/AuthMethodsSettings).",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 87
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Use additional context in Authenticator notifications - Authentication methods policy",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-additional-context",
+     "from_test": "21802"
+    },
+    {
+     "text": "Enable the report suspicious activity setting in the Microsoft Authenticator app",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/howto-mfa-mfasettings",
+     "from_test": "21841"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D02-05",
+   "domain": "D02",
+   "name": "Temporary Access Pass limited to one-time use",
+   "objective": "Limit the replay window of bootstrap credentials.",
+   "expected_state": "Temporary Access Pass is restricted to one-time use.",
+   "tier": "advanced",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Temporary Access Pass"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21846"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export.",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "21846",
+     "title": "Temporary access pass restricted to one-time use",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Low",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Temporary Access Pass allows multiple uses during validity period.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 20
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure Temporary Access Pass for one-time use in authentication methods policy",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass",
+     "from_test": "21846"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D02-06",
+   "domain": "D02",
+   "name": "Password attack resistance (banned passwords, smart lockout)",
+   "objective": "Resist password spray and guessing attacks.",
+   "expected_state": "A custom banned-password list is enforced (and on-premises password protection where hybrid); smart lockout threshold is 10 or fewer and duration is at least 60 seconds.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra Password Protection",
+    "Smart lockout"
+   ],
+   "rationale": "",
+   "applicability_rule": "On-premises password protection applies only to tenants synchronising an on-premises directory.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21848",
+     "21847",
+     "21849",
+     "21850"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 2,
+    "Passed": 2
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 4 direct test(s) deviate from the expected state. 1 direct test(s) could not be determined.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export. Rule: On-premises password protection applies only to tenants synchronising an on-premises directory.",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "21848",
+     "title": "Enable custom banned passwords",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Custom banned passwords are not enabled or lack sufficient organization-specific terms, leaving the environment vulnerable to targeted password attacks.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 301
+    },
+    {
+     "test_id": "21847",
+     "title": "Password protection for on-premises is enabled",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "not_applicable",
+     "evidence_basis": "not_applicable_environment",
+     "evidence_note": "Result text: tenant is not synchronised to an on-premises environment.",
+     "observed_summary": "This tenant is not synchronized to an on-premises environment.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 248
+    },
+    {
+     "test_id": "21849",
+     "title": "Smart lockout duration is set to a minimum of 60",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "Value is the Microsoft default (60).",
+     "observed_summary": "Smart Lockout duration is configured to 60 seconds or higher.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 36
+    },
+    {
+     "test_id": "21850",
+     "title": "Smart lockout threshold set to 10 or less",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "unable",
+     "evidence_basis": "no_value_captured",
+     "evidence_note": "Result states only 'Password rule settings template not found'; the lockout threshold value was not captured, so compliance cannot be judged.",
+     "observed_summary": "Password rule settings template not found.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 61
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Learn how to enable custom banned password protection and add organizational terms",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/tutorial-configure-custom-password-protection",
+     "from_test": "21848"
+    },
+    {
+     "text": "Deploy Microsoft Entra password protection",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy",
+     "from_test": "21847"
+    },
+    {
+     "text": "Set Smart Lockout duration to 60 seconds or higher",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/howto-password-smart-lockout",
+     "from_test": "21849"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D02-07",
+   "domain": "D02",
+   "name": "Password expiration disabled",
+   "objective": "Avoid forced rotation that weakens password quality.",
+   "expected_state": "Password expiration is disabled for managed domains (rely on banned passwords and MFA instead).",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21811"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export.",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "21811",
+     "title": "Password expiration is disabled",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Found domains or users with password expiration still enabled.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 222
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Set the password expiration policy for your organization",
+     "url": "https://learn.microsoft.com/microsoft-365/admin/manage/set-password-expiration-policy",
+     "from_test": "21811"
+    },
+    {
+     "text": "Disable password expiration using Microsoft Graph",
+     "url": "https://learn.microsoft.com/graph/api/domain-update?view=graph-rest-1.0&preserve-view=true&wt.mc_id=zerotrustrecommendations_automation_content_cnl_csasci",
+     "from_test": "21811"
+    },
+    {
+     "text": "Set individual user passwords to never expire using Microsoft Graph PowerShell",
+     "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/set-password-to-never-expire",
+     "from_test": "21811"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D02-08",
+   "domain": "D02",
+   "name": "Legacy MFA and SSPR policies migrated to Authentication Methods policy",
+   "objective": "Manage authentication methods centrally in the modern policy.",
+   "expected_state": "No legacy per-user MFA or SSPR method policies remain.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Authentication methods policy"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D09-01"
+   ],
+   "assessment_mapping": {
+    "direct": [
+     "21803"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21803",
+     "title": "Migrate from legacy MFA and SSPR policies",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "No legacy policies to migrate. This tenant is using modern authentication methods.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 2
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Enable combined security information registration",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/howto-registration-mfa-sspr-combined",
+     "from_test": "21803"
+    },
+    {
+     "text": "How to migrate MFA and SSPR policy settings to the Authentication methods policy for Microsoft Entra ID",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-methods-manage",
+     "from_test": "21803"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D03-01",
+   "domain": "D03",
+   "name": "Privileged accounts use phishing-resistant authentication",
+   "objective": "Protect the highest-value identities against credential phishing.",
+   "expected_state": "All users in privileged roles have a phishing-resistant method registered.",
+   "tier": "mandatory",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D02-01"
+   ],
+   "assessment_mapping": {
+    "direct": [
+     "21782"
+    ],
+    "related": [
+     "21838",
+     "21839"
+    ],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21782",
+     "title": "Privileged accounts have phishing-resistant methods registered",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Validated that all privileged users have registered phishing resistant authentication methods.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 79
+    },
+    {
+     "test_id": "21838",
+     "title": "Security key authentication method enabled",
+     "role": "related",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Security key authentication method is enabled for your tenant, providing hardware-backed phishing-resistant authentication.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 121
+    },
+    {
+     "test_id": "21839",
+     "title": "Passkey authentication method enabled",
+     "role": "related",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Passkey authentication method is enabled and configured for users in your tenant.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 77
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Get started with a phishing-resistant passwordless authentication deployment",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication",
+     "from_test": "21782"
+    },
+    {
+     "text": "Ensure that privileged accounts register and use phishing resistant methods",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths",
+     "from_test": "21782"
+    },
+    {
+     "text": "Deploy a Conditional Access policy to target privileged accounts and require phishing resistant credentials",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-admin-phish-resistant-mfa",
+     "from_test": "21782"
+    },
+    {
+     "text": "Monitor authentication method activity",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/concept-usage-insights-report",
+     "from_test": "21782"
+    },
+    {
+     "text": "Enable FIDO2 security key authentication method",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-enable-passkey-fido2",
+     "from_test": "21838"
+    },
+    {
+     "text": "Manage authentication methods",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage",
+     "from_test": "21838"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D03-02",
+   "domain": "D03",
+   "name": "Privileged accounts are cloud-native",
+   "objective": "Prevent on-premises compromise from propagating to cloud administrators.",
+   "expected_state": "Standing and eligible privileged role holders are cloud-only identities.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21814"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21814",
+     "title": "Privileged accounts are cloud native identities",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Validated that standing or eligible privileged accounts are cloud only accounts.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 230
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Protecting Microsoft 365 from on-premises attacks",
+     "url": "https://learn.microsoft.com/entra/architecture/protect-m365-from-on-premises-attacks",
+     "from_test": "21814"
+    },
+    {
+     "text": "Microsoft Graph API user resource type",
+     "url": "https://learn.microsoft.com/graph/api/resources/user",
+     "from_test": "21814"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D03-03",
+   "domain": "D03",
+   "name": "Global Administrator population minimised and resilient",
+   "objective": "Limit tenant-wide blast radius while retaining administrative continuity.",
+   "expected_state": "Global Administrators do not exceed eight, are not a disproportionate share of privileged assignments, and more than one exists for continuity.",
+   "tier": "mandatory",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "Expected-state wording draws on the ZTA thresholds (<=8, ratio) and the Entra recommendation 'Designate more than one global admin' captured in test 21866.",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21812",
+     "21813"
+    ],
+    "related": [
+     "21866"
+    ],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1,
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 2 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21812",
+     "title": "Maximum number of Global Administrators doesn't exceed eight users",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Low",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Maximum number of Global Administrators doesn't exceed eight users/service principals.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 143
+    },
+    {
+     "test_id": "21813",
+     "title": "High Global Administrator to privileged user ratio",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "Tenant has a single admin user holding 3 privileged roles; the ratio rule is distorted by a one-admin tenant. Corroborated by Entra recommendation 'only 1 global admin' (21866).",
+     "observed_summary": "More than 50% of privileged role assignments in the tenant are Global Administrator.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 236
+    },
+    {
+     "test_id": "21866",
+     "title": "All Microsoft Entra recommendations are addressed",
+     "role": "related",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Found 2 unaddressed Entra recommendations.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 217
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Follow best practices for Microsoft Entra roles",
+     "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices",
+     "from_test": "21812"
+    },
+    {
+     "text": "Address all active or postponed recommendations in the Microsoft Entra admin center",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/overview-recommendations",
+     "from_test": "21866"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D03-04",
+   "domain": "D03",
+   "name": "Privileged roles not held by guests, workload identities or inactive applications",
+   "objective": "Keep privileged roles with accountable, governed principals.",
+   "expected_state": "No guests, workload identities or inactive applications hold privileged Entra roles.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D07-07"
+   ],
+   "assessment_mapping": {
+    "direct": [
+     "22128",
+     "21836",
+     "21771"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 3
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration. Some passes are vacuous (no objects in scope).",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "22128",
+     "title": "Guests are not assigned high privileged directory roles",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "No guests exist (GuestCount = 0).",
+     "observed_summary": "Guests with privileged roles were not found.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 84
+    },
+    {
+     "test_id": "21836",
+     "title": "Workload Identities are not assigned privileged roles",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "Raw export: 2 service-principal role assignments exist but neither maps to a privileged role definition.",
+     "observed_summary": "**No workload identities found with privileged role assignments.**",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 283
+    },
+    {
+     "test_id": "21771",
+     "title": "Inactive applications don’t have highly privileged Microsoft Entra built-in roles",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Result text: no inactive applications with privileged roles; tenant ApplicationCount = 0.",
+     "observed_summary": "No inactive applications with privileged Entra built-in roles",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 56
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Remove Guest users from privileged roles",
+     "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices",
+     "from_test": "22128"
+    },
+    {
+     "text": "Review and remove privileged roles assignments",
+     "url": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles",
+     "from_test": "21836"
+    },
+    {
+     "text": "Follow the best practices for workload identities",
+     "url": "https://learn.microsoft.com/entra/workload-id/workload-identities-overview",
+     "from_test": "21836"
+    },
+    {
+     "text": "Learn about privileged roles and permissions in Microsoft Entra ID",
+     "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/privileged-roles-permissions",
+     "from_test": "21836"
+    },
+    {
+     "text": "Disable inactive privileged service principals",
+     "url": "https://learn.microsoft.com/graph/api/serviceprincipal-update",
+     "from_test": "21771"
+    },
+    {
+     "text": "analyze if a OAuth2 permission is a better fit",
+     "url": "https://learn.microsoft.com/entra/identity-platform/v2-app-types",
+     "from_test": "21771"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D03-05",
+   "domain": "D03",
+   "name": "Privileged roles activated just-in-time through PIM",
+   "objective": "Eliminate standing privilege and add approval/audit to role activation.",
+   "expected_state": "Privileged role assignments are eligible (not permanent) and managed with Privileged Identity Management; Global Administrator activation requires approval.",
+   "tier": "mandatory",
+   "technologies": [
+    "Microsoft Entra ID P2 / Governance",
+    "PIM"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Entra ID P2 or Governance licence.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "21816",
+     "21876",
+     "21882",
+     "21817"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 1 licence, 2 not implemented, 1 log only:licence.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Entra ID P2 or Governance licence.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21816",
+     "title": "All Microsoft Entra privileged role assignments are managed with PIM",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP2",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "P2"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 237
+    },
+    {
+     "test_id": "21876",
+     "title": "Use PIM for Microsoft Entra privileged roles",
+     "role": "unassessed",
+     "assessment_status": "Planned",
+     "skip_reason": "UnderConstruction",
+     "evidence_state": "not_assessed_not_implemented",
+     "original_severity": "Medium",
+     "minimum_license": [],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 6
+    },
+    {
+     "test_id": "21882",
+     "title": "No nested groups in PIM for groups",
+     "role": "unassessed",
+     "assessment_status": "Planned",
+     "skip_reason": "UnderConstruction",
+     "evidence_state": "not_assessed_not_implemented",
+     "original_severity": "Medium",
+     "minimum_license": [],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 212
+    },
+    {
+     "test_id": "21817",
+     "title": "Global Administrator role activation triggers an approval workflow",
+     "role": "unassessed",
+     "evidence_state": "log_only",
+     "note": "Present in test logs but absent from the report JSON. Logged 'Status' is not treated as a result; skip reason taken from the log body.",
+     "log_skip_reason": "Requires P2 or Governance plan",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/logs/26-11-16-195049/2-Tests/21817.md"
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Use Privileged Identity Management to manage privileged Microsoft Entra roles",
+     "url": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-getting-started",
+     "from_test": "21816"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D04-01",
+   "domain": "D04",
+   "name": "Legacy authentication blocked",
+   "objective": "Close protocols that cannot perform MFA.",
+   "expected_state": "A Conditional Access policy blocks legacy authentication and no legacy-auth sign-ins occur.",
+   "tier": "mandatory",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Entra ID P1 for Conditional Access.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "21796",
+     "21795"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 1 licence, 1 not implemented.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Entra ID P1 for Conditional Access.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21796",
+     "title": "Block legacy authentication policy is configured",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP1",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 272
+    },
+    {
+     "test_id": "21795",
+     "title": "No legacy authentication sign-in activity",
+     "role": "unassessed",
+     "assessment_status": "Planned",
+     "skip_reason": "UnderConstruction",
+     "evidence_state": "not_assessed_not_implemented",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 231
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Deploy a Conditional Access policy to Block legacy authentication",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-block-legacy-authentication",
+     "from_test": "21796"
+    },
+    {
+     "text": "Exchange protocols can be deactivated in Exchange",
+     "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online",
+     "from_test": "21795"
+    },
+    {
+     "text": "Sign-ins using legacy authentication workbook to help determine whether it's safe to turn off legacy authentication",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/workbook-legacy-authentication",
+     "from_test": "21795"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D04-02",
+   "domain": "D04",
+   "name": "Strong authentication enforced through Conditional Access",
+   "objective": "Ensure MFA/strong authentication is enforced by policy rather than left optional.",
+   "expected_state": "Privileged roles and all user sign-ins are covered by Conditional Access requiring strong authentication; the security-info registration page is protected.",
+   "tier": "mandatory",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Entra ID P1 for Conditional Access.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "21783",
+     "21800",
+     "21806"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 2 licence, 1 not implemented.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Entra ID P1 for Conditional Access.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21783",
+     "title": "Privileged Microsoft Entra built-in roles are targeted with Conditional Access policies to enforce phishing-resistant methods",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP1",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 284
+    },
+    {
+     "test_id": "21800",
+     "title": "All user sign-in activity uses strong authentication methods",
+     "role": "unassessed",
+     "assessment_status": "Planned",
+     "skip_reason": "UnderConstruction",
+     "evidence_state": "not_assessed_not_implemented",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 250
+    },
+    {
+     "test_id": "21806",
+     "title": "Secure the MFA registration (My Security Info) page",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP1",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 271
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Get started with a phishing-resistant passwordless authentication deployment",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication",
+     "from_test": "21783"
+    },
+    {
+     "text": "Ensure that privileged accounts register and use phishing resistant methods",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths",
+     "from_test": "21783"
+    },
+    {
+     "text": "Deploy a Conditional Access policy to target privileged accounts and require phishing resistant credentials",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-admin-phish-resistant-mfa",
+     "from_test": "21783"
+    },
+    {
+     "text": "Monitor authentication method activity",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/concept-usage-insights-report",
+     "from_test": "21783"
+    },
+    {
+     "text": "Deploy multifactor authentication",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/howto-mfa-getstarted",
+     "from_test": "21800"
+    },
+    {
+     "text": "Deploy a Conditional Access policy to require phishing-resistant MFA for all users",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-mfa-strength",
+     "from_test": "21800"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D05-01",
+   "domain": "D05",
+   "name": "Local administrator accounts on devices are managed",
+   "objective": "Prevent shared/static local admin credentials and uncontrolled local admin rights.",
+   "expected_state": "Entra LAPS is enabled and local administrators on Entra-joined devices are governed through the device local administrator role.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Windows LAPS"
+   ],
+   "rationale": "",
+   "applicability_rule": "Relevant where Windows devices are Entra-joined; tenant device count is 0 in this export.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21953",
+     "21955"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 2
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "2 of 2 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export. Rule: Relevant where Windows devices are Entra-joined; tenant device count is 0 in this export.",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "21953",
+     "title": "Local Admin Password Solution is deployed",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Local Admin Password Solution is not deployed.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 26
+    },
+    {
+     "test_id": "21955",
+     "title": "Manage the local administrators on Microsoft Entra joined devices",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Local administrators on Microsoft Entra joined devices are not managed by the organization.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 316
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure Windows Local Administrator Password Solution",
+     "url": "https://learn.microsoft.com/entra/identity/devices/howto-manage-local-admin-passwords",
+     "from_test": "21953"
+    },
+    {
+     "text": "Manage the local administrators on Microsoft Entra joined devices",
+     "url": "https://learn.microsoft.com/entra/identity/devices/assign-local-admin",
+     "from_test": "21955"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D05-02",
+   "domain": "D05",
+   "name": "BitLocker recovery key access restricted",
+   "objective": "Prevent users from retrieving recovery keys that bypass disk protection.",
+   "expected_state": "Non-administrator users cannot recover BitLocker keys for their owned devices.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "BitLocker"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21954"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21954",
+     "title": "Restrict nonadministrator users from recovering the BitLocker keys for their owned devices",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "[Non-administrator users can recover BitLocker keys for their owned devices](https://entra.microsoft.com/#view/Microsoft_AAD_Devices/DevicesMenuBlade/~/DeviceSettings/menuId/Overview)",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 340
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Restrict non-admin users from recovering the BitLocker key(s) for their owned devices",
+     "url": "https://learn.microsoft.com/entra/identity/devices/manage-device-identities",
+     "from_test": "21954"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D05-03",
+   "domain": "D05",
+   "name": "Device registration limits enforced",
+   "objective": "Limit unmanaged device sprawl per user.",
+   "expected_state": "Maximum devices per user is 10 or fewer.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21837"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21837",
+     "title": "Limit the maximum number of devices per user to 10",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "[Maximum number of devices per user](https://entra.microsoft.com/#view/Microsoft_AAD_Devices/DevicesMenuBlade/~/DeviceSettings/menuId/Overview) is set to 50. Consider reducing to 10 or fewer.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 151
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "limit the maximum number of devices per user",
+     "url": "https://learn.microsoft.com/entra/identity/devices/manage-device-identities",
+     "from_test": "21837"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D05-04",
+   "domain": "D05",
+   "name": "Endpoint privilege management deployed",
+   "objective": "Remove standing local admin rights through managed elevation.",
+   "expected_state": "Windows Endpoint Privilege Management is configured and assigned.",
+   "tier": "advanced",
+   "technologies": [
+    "Intune Suite (EPM)"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires the Intune Suite add-on licence; ZTA reports the licence absent.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "51001"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Not applicable",
+   "assurance": "n/a",
+   "result_reason": "All direct tests are not applicable to this environment or licence.",
+   "applicability": "N/A",
+   "applicability_reason": "All direct tests are not applicable to this environment or licence. Rule: Requires the Intune Suite add-on licence; ZTA reports the licence absent.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "51001",
+     "title": "Windows Endpoint Privilege Management is configured and assigned",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [],
+     "outcome": "not_applicable",
+     "evidence_basis": "licence_limitation",
+     "evidence_note": "ZTA states the tenant has no Intune Suite licence (EPM is an add-on); the failure reflects licensing, not misconfiguration.",
+     "observed_summary": "Windows endpoints are not protected by centrally governed elevation control — the tenant does not have an active Intune Suite license (no Intune-EPM service plan). EPM is an Intune Suite add-on and cannot be enabled without the license.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 348
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure EPM elevation settings policy",
+     "url": "https://learn.microsoft.com/intune/intune-service/protect/epm-elevation-settings",
+     "from_test": "51001"
+    },
+    {
+     "text": "Configure EPM elevation rules policy",
+     "url": "https://learn.microsoft.com/intune/intune-service/protect/epm-elevation-rules",
+     "from_test": "51001"
+    },
+    {
+     "text": "Endpoint Privilege Management overview",
+     "url": "https://learn.microsoft.com/intune/intune-service/protect/epm-overview",
+     "from_test": "51001"
+    },
+    {
+     "text": "Plan for Endpoint Privilege Management",
+     "url": "https://learn.microsoft.com/intune/intune-service/protect/epm-plan",
+     "from_test": "51001"
+    },
+    {
+     "text": "Assign device profiles in Intune",
+     "url": "https://learn.microsoft.com/mem/intune/configuration/device-profile-assign",
+     "from_test": "51001"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D05-05",
+   "domain": "D05",
+   "name": "Device compliance policies defined and enforced",
+   "objective": "Ensure only healthy, managed devices access resources.",
+   "expected_state": "Compliance policies protect each managed platform and Conditional Access blocks non-compliant devices.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Intune",
+    "Conditional Access"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Intune licensing and enrolled devices.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "24541",
+     "24542",
+     "24543",
+     "24545",
+     "24547",
+     "24824"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 6 licence.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Intune licensing and enrolled devices.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "24541",
+     "title": "Compliance policies protect Windows devices",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedIntune",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Intune"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 215
+    },
+    {
+     "test_id": "24542",
+     "title": "Compliance policies protect macOS devices",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedIntune",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Intune"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 146
+    },
+    {
+     "test_id": "24543",
+     "title": "Compliance policies protect iOS/iPadOS devices",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedIntune",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Intune"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 139
+    },
+    {
+     "test_id": "24545",
+     "title": "Compliance policies protect fully managed and corporate-owned Android devices",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedIntune",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Intune"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 327
+    },
+    {
+     "test_id": "24547",
+     "title": "Compliance policies protect personally owned Android devices",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedIntune",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Intune"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 46
+    },
+    {
+     "test_id": "24824",
+     "title": "Conditional Access policies block access from noncompliant devices",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP1",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Intune"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 281
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Create and assign Intune compliance policies",
+     "url": "https://learn.microsoft.com/intune/device-security/compliance/create-policy",
+     "from_test": "24541"
+    },
+    {
+     "text": "Review the Windows compliance settings you can manage with Intune",
+     "url": "https://learn.microsoft.com/intune/device-security/compliance/ref-windows-settings",
+     "from_test": "24541"
+    },
+    {
+     "text": "Review the macOS compliance settings you can manage with Intune",
+     "url": "https://learn.microsoft.com/intune/device-security/compliance/ref-macos-settings",
+     "from_test": "24542"
+    },
+    {
+     "text": "Review the iOS/iPadOS compliance settings you can manage with Intune",
+     "url": "https://learn.microsoft.com/intune/device-security/compliance/ref-ios-ipados-settings",
+     "from_test": "24543"
+    },
+    {
+     "text": "Review the Android Enterprise compliance settings you can manage with Intune",
+     "url": "https://learn.microsoft.com/intune/device-security/compliance/ref-android-enterprise-settings",
+     "from_test": "24545"
+    },
+    {
+     "text": "Create a device compliance-based Conditional Access policy",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-device-compliance",
+     "from_test": "24824"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D06-01",
+   "domain": "D06",
+   "name": "Application consent governed",
+   "objective": "Prevent illicit consent grants and uncontrolled third-party access to organisational data.",
+   "expected_state": "User consent is disabled or limited to verified publishers with low-risk permissions; an admin consent workflow is enabled; resource-specific consent is restricted.",
+   "tier": "mandatory",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Enterprise applications"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D10-01"
+   ],
+   "assessment_mapping": {
+    "direct": [
+     "21776",
+     "21810",
+     "21809"
+    ],
+    "related": [
+     "21866"
+    ],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 3
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "3 of 3 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21776",
+     "title": "User consent settings are restricted",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "User consent settings are not sufficiently restricted, allowing users to consent to potentially risky applications.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 292
+    },
+    {
+     "test_id": "21810",
+     "title": "Resource-Specific Consent is restricted",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Resource-Specific Consent is not restricted.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 30
+    },
+    {
+     "test_id": "21809",
+     "title": "Admin consent workflow is enabled",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Admin consent workflow is disabled.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 196
+    },
+    {
+     "test_id": "21866",
+     "title": "All Microsoft Entra recommendations are addressed",
+     "role": "related",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Found 2 unaddressed Entra recommendations.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 217
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure restricted user consent settings",
+     "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+     "from_test": "21776"
+    },
+    {
+     "text": "Enable RSC for a specific set of apps only",
+     "url": "https://learn.microsoft.com/microsoftteams/platform/graph-api/rsc/preapproval-instruction-docs",
+     "from_test": "21810"
+    },
+    {
+     "text": "Enable the admin consent workflow",
+     "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
+     "from_test": "21809"
+    },
+    {
+     "text": "Update adminConsentRequestPolicy",
+     "url": "https://learn.microsoft.com/graph/api/adminconsentrequestpolicy-update",
+     "from_test": "21809"
+    },
+    {
+     "text": "Address all active or postponed recommendations in the Microsoft Entra admin center",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/overview-recommendations",
+     "from_test": "21866"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D06-02",
+   "domain": "D06",
+   "name": "Application registration restricted to authorised users",
+   "objective": "Stop uncontrolled creation of applications and service principals.",
+   "expected_state": "Non-privileged users cannot register applications.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21807"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export.",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "21807",
+     "title": "Creating new applications and service principles is restricted to privileged users",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Tenant allows all non-privileged users to register applications.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 300
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Block nonprivileged users from creating apps",
+     "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/delegate-app-roles",
+     "from_test": "21807"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D06-03",
+   "domain": "D06",
+   "name": "Application credentials minimised, short-lived and policy-enforced",
+   "objective": "Reduce credential theft and long-lived secret risk.",
+   "expected_state": "An app management policy restricts secret/certificate use; applications avoid secrets; certificates are valid <=180 days and rotated; service principals carry no unmanaged credentials.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "App management policy"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21775",
+     "21772",
+     "21773",
+     "21992",
+     "21896",
+     "21774"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1,
+    "Passed": 5
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 6 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21775",
+     "title": "Enforce standards for app secrets and certificates",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Tenant app management policy is enabled but lacks active credential restrictions.`n`n",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 7
+    },
+    {
+     "test_id": "21772",
+     "title": "Applications don't have secrets configured",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Inferred: TenantOverview.ApplicationCount = 0 (result text does not say so).",
+     "observed_summary": "Applications in your tenants do not use client secrets.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 165
+    },
+    {
+     "test_id": "21773",
+     "title": "Applications don't have certificates with expiration longer than 180 days",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Inferred: TenantOverview.ApplicationCount = 0.",
+     "observed_summary": "Applications in your tenant don’t have certificates valid for more than 180 days.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 160
+    },
+    {
+     "test_id": "21992",
+     "title": "Application Certificates need to be rotated on a regular basis",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Inferred: TenantOverview.ApplicationCount = 0.",
+     "observed_summary": "Certificates for applications in your tenant have been issued within 180 days.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 181
+    },
+    {
+     "test_id": "21896",
+     "title": "Service principals don't have certificates or credentials associated with them",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "All 205 service principals in the raw export are externally owned (Microsoft first-party); none are customer-owned.",
+     "observed_summary": "Service principals don't have credentials associated with them.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 314
+    },
+    {
+     "test_id": "21774",
+     "title": "Microsoft services applications don't have credentials configured",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "No Microsoft services applications have credentials configured in the tenant.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 13
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Learn how to enforce secret and certificate standards using application management policies",
+     "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+     "from_test": "21775"
+    },
+    {
+     "text": "Move applications away from shared secrets to managed identities and adopt more secure practices",
+     "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/migrate-applications-from-secrets",
+     "from_test": "21772"
+    },
+    {
+     "text": "Define trusted certificate authorities for apps and service principals in the tenant",
+     "url": "https://learn.microsoft.com/graph/api/resources/certificatebasedapplicationconfiguration",
+     "from_test": "21773"
+    },
+    {
+     "text": "Define application management policies",
+     "url": "https://learn.microsoft.com/graph/api/resources/applicationauthenticationmethodpolicy",
+     "from_test": "21773"
+    },
+    {
+     "text": "Create a least-privileged custom role to rotate application credentials",
+     "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/custom-create",
+     "from_test": "21773"
+    },
+    {
+     "text": "Add certificates or client secrets to the app registration",
+     "url": "https://learn.microsoft.com/entra/identity-platform/how-to-add-credentials",
+     "from_test": "21896"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D06-04",
+   "domain": "D06",
+   "name": "Redirect URIs are safe",
+   "objective": "Prevent token interception through unsafe or abandoned redirect URIs.",
+   "expected_state": "No unsafe or dangling-domain redirect URIs on app registrations or service principals.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21885",
+     "21888",
+     "23183"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 3
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration. Some passes are vacuous (no objects in scope).",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21885",
+     "title": "App registrations use safe redirect URIs",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Inferred: TenantOverview.ApplicationCount = 0.",
+     "observed_summary": "No unsafe redirect URIs found",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 96
+    },
+    {
+     "test_id": "21888",
+     "title": "App registrations must not have dangling or abandoned domain redirect URIs",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Inferred: TenantOverview.ApplicationCount = 0.",
+     "observed_summary": "No unsafe redirect URIs found",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 220
+    },
+    {
+     "test_id": "23183",
+     "title": "Service principals use safe redirect URIs",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "Evaluated over service principals that are all externally owned.",
+     "observed_summary": "No unsafe redirect URIs found",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 275
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Check the redirect URIs for your application registrations.",
+     "url": "https://learn.microsoft.com/entra/identity-platform/reply-url",
+     "from_test": "21885"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D06-05",
+   "domain": "D06",
+   "name": "Deprecated authentication libraries and modules retired",
+   "objective": "Remove unsupported components that bypass modern protections.",
+   "expected_state": "No ADAL usage and the legacy Azure AD PowerShell module is blocked.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21780",
+     "21844"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1,
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "low_confidence",
+   "result_reason": "1 of 2 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "The deviation rests on weak evidence (see test notes); applicability not established.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21780",
+     "title": "No usage of ADAL in the tenant",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Result text: no ADAL applications found; tenant ApplicationCount = 0.",
+     "observed_summary": "No ADAL applications found in the tenant.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 141
+    },
+    {
+     "test_id": "21844",
+     "title": "Block legacy Azure AD PowerShell module",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation_weak",
+     "evidence_basis": "weak_evidence",
+     "evidence_note": "The Azure AD PowerShell enterprise app is not present in the tenant, so there is nothing to block; deviation is nominal.",
+     "observed_summary": "Summary",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 42
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Migrate applications to the Microsoft Authentication Library (MSAL)",
+     "url": "https://learn.microsoft.com/entra/identity-platform/msal-migration",
+     "from_test": "21780"
+    },
+    {
+     "text": "Disable user sign-in for application",
+     "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+     "from_test": "21844"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D07-01",
+   "domain": "D07",
+   "name": "Enterprise applications with high-privilege permissions have owners",
+   "objective": "Ensure accountable ownership for powerful application identities.",
+   "expected_state": "Enterprise applications holding high-privilege Graph permissions have owners (at least two recommended).",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Enterprise applications"
+   ],
+   "rationale": "",
+   "applicability_rule": "Meaningful only for applications the organisation owns or consents to; Microsoft first-party apps may legitimately lack tenant owners.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "24518",
+     "21867"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1,
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "low_confidence",
+   "result_reason": "1 of 2 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "The deviation rests on weak evidence (see test notes); applicability not established. Rule: Meaningful only for applications the organisation owns or consents to; Microsoft first-party apps may legitimately lack tenant owners.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "24518",
+     "title": "Enterprise applications have owners",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Inferred: 0 customer-owned service principals; result conflicts with 21867 which lists an ownerless enterprise app.",
+     "observed_summary": "All enterprise applications have at least two owners.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 358
+    },
+    {
+     "test_id": "21867",
+     "title": "Enterprise applications with high privilege Microsoft Graph API permissions have owners",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation_weak",
+     "evidence_basis": "weak_evidence",
+     "evidence_note": "Only flagged app is 'Microsoft Graph Command Line Tools' (owned by another tenant); all listed permissions are read-only (*.Read.All) plus sign-in scopes. Conflicts with 24518 (all enterprise apps have owners).",
+     "observed_summary": "Not all enterprise applications with high privilege permissions have owners",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 223
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Assign enterprise application owners",
+     "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/assign-app-owners",
+     "from_test": "24518"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D07-02",
+   "domain": "D07",
+   "name": "Enterprise application access scoped",
+   "objective": "Limit who can reach applications and keep provisioning consistent.",
+   "expected_state": "Enterprise applications require explicit assignment or scoped provisioning; SSO apps that support provisioning have it configured.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "Enterprise applications"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21869",
+     "21886"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 2
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "no_objects_in_scope",
+   "result_reason": "Direct tests passed only because no in-scope objects exist; control is unproven, not configured.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21869",
+     "title": "Enterprise applications must require explicit assignment or scoped provisioning",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Inferred: raw export has 0 customer-owned service principals (204 externally owned, 1 without owner).",
+     "observed_summary": "All enterprise applications have explicit assignment requirements.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 45
+    },
+    {
+     "test_id": "21886",
+     "title": "Applications that use Microsoft Entra for authentication and support provisioning are configured",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Inferred: raw export has 0 customer-owned service principals.",
+     "observed_summary": "Applications that are configured for SSO and support provisioning are also configured for provisioning.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 205
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Restrict a Microsoft Entra app to a set of users",
+     "url": "https://learn.microsoft.com/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users",
+     "from_test": "21869"
+    },
+    {
+     "text": "Learn about the \"Assignment required\" enterprise application property",
+     "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/application-properties",
+     "from_test": "21869"
+    },
+    {
+     "text": "Create scoping filters",
+     "url": "https://learn.microsoft.com/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts",
+     "from_test": "21869"
+    },
+    {
+     "text": "Configure application provisioning for missing applications",
+     "url": "https://learn.microsoft.com/entra/identity/app-provisioning/configure-automatic-user-provisioning-portal",
+     "from_test": "21886"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D07-03",
+   "domain": "D07",
+   "name": "Multi-tenant applications protected by app instance property lock",
+   "objective": "Prevent tampering with multi-tenant application instances.",
+   "expected_state": "App instance property lock is configured for all multi-tenant applications.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21777"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "no_objects_in_scope",
+   "result_reason": "Direct tests passed only because no in-scope objects exist; control is unproven, not configured.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21777",
+     "title": "App Instance Property Lock is configured for all multitenant applications",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Result text: no multi-tenant apps found.",
+     "observed_summary": "No multi-tenant apps were found in this tenant.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 114
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure an app instance lock",
+     "url": "https://learn.microsoft.com/entra/identity-platform/howto-configure-app-instance-property-locks",
+     "from_test": "21777"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D07-04",
+   "domain": "D07",
+   "name": "External collaboration and guest invitations restricted",
+   "objective": "Contain who may be invited and from where.",
+   "expected_state": "Only authorised roles invite guests; invitations are limited to approved domains/tenants via allow or deny lists.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra External ID (B2B)"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21791",
+     "21822",
+     "21874"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 3
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "2 of 3 direct test(s) deviate from the expected state. 1 direct test(s) could not be determined.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21791",
+     "title": "Guest can’t invite other guests",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Tenant allows any user (including other guests) to invite guests.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 330
+    },
+    {
+     "test_id": "21822",
+     "title": "Guest access is limited to approved tenants",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Guest access is not limited to approved tenants.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 131
+    },
+    {
+     "test_id": "21874",
+     "title": "Allow/Deny lists of domains to restrict external collaboration are configured",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "unable",
+     "evidence_basis": "no_evidence_captured",
+     "evidence_note": "TestResult is the unfilled placeholder '%TestResult%'; ZTA captured no evidence.",
+     "observed_summary": "%TestResult%",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 95
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Restrict who can invite guests to only users assigned to specific admin roles",
+     "url": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure",
+     "from_test": "21791"
+    },
+    {
+     "text": "Configure Domain-Based Allow or Deny Lists",
+     "url": "https://learn.microsoft.com/en-us/entra/external-id/allow-deny-list",
+     "from_test": "21822"
+    },
+    {
+     "text": "set up a list of approved domains",
+     "url": "https://learn.microsoft.com/entra/external-id/allow-deny-list",
+     "from_test": "21874"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D07-05",
+   "domain": "D07",
+   "name": "Guest directory access restricted",
+   "objective": "Prevent guests from enumerating directory objects.",
+   "expected_state": "Guest user access is restricted to properties and memberships of their own directory objects.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra External ID (B2B)"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21792"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21792",
+     "title": "Guests have restricted access to directory objects",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Guest user access is not restricted.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 10
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Restrict guest access to their own directory objects",
+     "url": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure",
+     "from_test": "21792"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D07-06",
+   "domain": "D07",
+   "name": "Cross-tenant access defaults restrict outbound collaboration; tenant restrictions v2 configured",
+   "objective": "Control data and identity flows to and from other tenants.",
+   "expected_state": "Default outbound cross-tenant settings are restrictive and a Tenant Restrictions v2 policy is configured.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra cross-tenant access settings",
+    "Tenant Restrictions v2"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21790",
+     "21793"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 2
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "2 of 2 direct test(s) deviate from the expected state.",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21790",
+     "title": "Outbound cross-tenant access settings are configured",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Tenant has a default cross-tenant access setting outbound policy with unrestricted access.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 51
+    },
+    {
+     "test_id": "21793",
+     "title": "Tenant restrictions v2 are configured",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Tenant Restrictions v2 policy is NOT configured or incorrectly configured.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 88
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Cross-tenant access overview",
+     "url": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview",
+     "from_test": "21790"
+    },
+    {
+     "text": "Configure cross-tenant access settings",
+     "url": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration",
+     "from_test": "21790"
+    },
+    {
+     "text": "Set up Tenant Restrictions v2",
+     "url": "https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2",
+     "from_test": "21793"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D07-07",
+   "domain": "D07",
+   "name": "Guest lifecycle governed",
+   "objective": "Keep guest presence accountable and minimal.",
+   "expected_state": "Guest self-service sign-up is disabled, every guest has a sponsor and guests own no applications.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra External ID (B2B)"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21823",
+     "21877",
+     "21868"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 3
+   },
+   "control_result": "Baseline compliant",
+   "assurance": "verified",
+   "result_reason": "Direct tests passed on verified configuration. Some passes are vacuous (no objects in scope).",
+   "applicability": "Applicable",
+   "applicability_reason": "Direct evidence from an evaluated test; no applicability limiter observed.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21823",
+     "title": "Guest self-service sign-up via user flow is disabled",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "[Guest self-service sign up via user flow](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/CompanyRelationshipsMenuBlade/~/Settings/menuId/ExternalIdentitiesGettingStarted) is disabled.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 251
+    },
+    {
+     "test_id": "21877",
+     "title": "All guests have a sponsor",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "Result text: no guest accounts found.",
+     "observed_summary": "No guest accounts found in the tenant.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 240
+    },
+    {
+     "test_id": "21868",
+     "title": "Guests don't own apps in the tenant",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Free"
+     ],
+     "outcome": "compliant_vacuous",
+     "evidence_basis": "no_objects_in_scope",
+     "evidence_note": "TenantOverview.GuestCount = 0.",
+     "observed_summary": "No guest users own any applications or service principals in the tenant.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 40
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure guest self-service sign-up With Microsoft Entra External ID",
+     "url": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure",
+     "from_test": "21823"
+    },
+    {
+     "text": "Add a sponsor to a guest user in the Microsoft Entra admin center",
+     "url": "https://learn.microsoft.com/entra/external-id/b2b-sponsors",
+     "from_test": "21877"
+    },
+    {
+     "text": "Add a sponsor to a guest user using Microsoft Graph",
+     "url": "https://learn.microsoft.com/graph/api/user-post-sponsors?view=graph-rest-1.0&preserve-view=true&wt.mc_id=zerotrustrecommendations_automation_content_cnl_csasci",
+     "from_test": "21877"
+    },
+    {
+     "text": "Restrict guest user access permissions",
+     "url": "https://learn.microsoft.com/entra/identity/users/users-restrict-guest-permissions",
+     "from_test": "21868"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D08-01",
+   "domain": "D08",
+   "name": "Risk-based Conditional Access for user and sign-in risk",
+   "objective": "Automatically contain compromised accounts and risky sign-ins.",
+   "expected_state": "Policies restrict or require remediation for high-risk users and high-risk sign-ins.",
+   "tier": "mandatory",
+   "technologies": [
+    "Entra ID Protection",
+    "Conditional Access"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Entra ID P2.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "21797",
+     "21799",
+     "21893"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 2 licence, 1 not implemented.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Entra ID P2.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21797",
+     "title": "Restrict access to high risk users",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP2",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "P2"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 343
+    },
+    {
+     "test_id": "21799",
+     "title": "Restrict high risk sign-ins",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP2",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "P2"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 187
+    },
+    {
+     "test_id": "21893",
+     "title": "Enable Microsoft Entra ID Protection policy to enforce multifactor authentication registration",
+     "role": "unassessed",
+     "assessment_status": "Planned",
+     "skip_reason": "UnderConstruction",
+     "evidence_state": "not_assessed_not_implemented",
+     "original_severity": "Low",
+     "minimum_license": [
+      "P2"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 19
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Deploy a Conditional Access policy to require a secure password change for elevated user risk",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-risk-based-user",
+     "from_test": "21797"
+    },
+    {
+     "text": "investigate risk further",
+     "url": "https://learn.microsoft.com/entra/id-protection/howto-identity-protection-investigate-risk",
+     "from_test": "21797"
+    },
+    {
+     "text": "Deploy a Conditional Access policy to require MFA for elevated sign-in risk",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-risk-based-sign-in",
+     "from_test": "21799"
+    },
+    {
+     "text": "Configure the multifactor authentication registration policy",
+     "url": "https://learn.microsoft.com/entra/id-protection/howto-identity-protection-configure-mfa-policy",
+     "from_test": "21893"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D08-02",
+   "domain": "D08",
+   "name": "Risk detections triaged",
+   "objective": "Ensure detections are reviewed and acted on.",
+   "expected_state": "Risky users, risky sign-ins and risky workload identities are triaged.",
+   "tier": "recommended",
+   "technologies": [
+    "Entra ID Protection"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Entra ID P2 (workload identity tests require Workload ID licensing).",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "21864",
+     "21861",
+     "21863",
+     "21862",
+     "22659",
+     "21883"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 1 not implemented, 2 log only:licence, 3 licence.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Entra ID P2 (workload identity tests require Workload ID licensing).",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21864",
+     "title": "All risk detections are triaged",
+     "role": "unassessed",
+     "assessment_status": "Planned",
+     "skip_reason": "UnderConstruction",
+     "evidence_state": "not_assessed_not_implemented",
+     "original_severity": "High",
+     "minimum_license": [],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 82
+    },
+    {
+     "test_id": "21862",
+     "title": "All risky workload identities are triaged",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraWorkloadID",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "P2"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 259
+    },
+    {
+     "test_id": "22659",
+     "title": "All risky workload identity sign-ins are triaged",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraWorkloadID",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "P2"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 86
+    },
+    {
+     "test_id": "21883",
+     "title": "Workload Identities are configured with risk-based policies",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraWorkloadID",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Workload"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 207
+    },
+    {
+     "test_id": "21861",
+     "title": "All high-risk users are triaged",
+     "role": "unassessed",
+     "evidence_state": "log_only",
+     "note": "Present in test logs but absent from the report JSON. Logged 'Status' is not treated as a result; skip reason taken from the log body.",
+     "log_skip_reason": "Requires P2 or Governance plan",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/logs/26-11-16-195049/2-Tests/21861.md"
+    },
+    {
+     "test_id": "21863",
+     "title": "All high-risk sign-ins are triaged",
+     "role": "unassessed",
+     "evidence_state": "log_only",
+     "note": "Present in test logs but absent from the report JSON. Logged 'Status' is not treated as a result; skip reason taken from the log body.",
+     "log_skip_reason": "Requires P2 or Governance plan",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/logs/26-11-16-195049/2-Tests/21863.md"
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Investigate and remediate risky workload identities",
+     "url": "https://learn.microsoft.com/entra/id-protection/concept-workload-identity-risk",
+     "from_test": "21862"
+    },
+    {
+     "text": "Apply Conditional Access policies for workload identities",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+     "from_test": "21862"
+    },
+    {
+     "text": "Dismiss workload identity risks when determined to be false positives",
+     "url": "https://learn.microsoft.com/graph/api/riskyserviceprincipal-dismiss?view=graph-rest-1.0&preserve-view=true&wt.mc_id=zerotrustrecommendations_automation_content_cnl_csasci",
+     "from_test": "22659"
+    },
+    {
+     "text": "Confirm compromised workload identities when risks are validated",
+     "url": "https://learn.microsoft.com/graph/api/riskyserviceprincipal-confirmcompromised?view=graph-rest-1.0&preserve-view=true&wt.mc_id=zerotrustrecommendations_automation_content_cnl_csasci",
+     "from_test": "22659"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D09-01",
+   "domain": "D09",
+   "name": "Administrators blocked from self-service password reset",
+   "objective": "Prevent privileged accounts being reset through weaker self-service flows.",
+   "expected_state": "SSPR is not available to administrator accounts.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra ID",
+    "SSPR"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D02-08",
+    "ORB-D03-01"
+   ],
+   "assessment_mapping": {
+    "direct": [
+     "21842"
+    ],
+    "related": [
+     "21803"
+    ],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export.",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "21842",
+     "title": "Block administrators from using SSPR",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Administrators have access to Self-Service Password Reset, which bypasses security controls and administrative oversight.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 317
+    },
+    {
+     "test_id": "21803",
+     "title": "Migrate from legacy MFA and SSPR policies",
+     "role": "related",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "No legacy policies to migrate. This tenant is using modern authentication methods.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 2
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Disable SSPR for administrators by updating the authorization policy",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-policy",
+     "from_test": "21842"
+    },
+    {
+     "text": "Enable combined security information registration",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/howto-registration-mfa-sspr-combined",
+     "from_test": "21803"
+    },
+    {
+     "text": "How to migrate MFA and SSPR policy settings to the Authentication methods policy for Microsoft Entra ID",
+     "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-methods-manage",
+     "from_test": "21803"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D10-01",
+   "domain": "D10",
+   "name": "Microsoft Entra recommendations reviewed and addressed",
+   "objective": "Use Microsoft's own tenant posture signals to drive remediation.",
+   "expected_state": "High-priority and all active Entra recommendations are addressed.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Entra recommendations"
+   ],
+   "rationale": "",
+   "applicability_rule": "",
+   "related_controls": [
+    "ORB-D03-03",
+    "ORB-D06-01"
+   ],
+   "assessment_mapping": {
+    "direct": [
+     "22124",
+     "21866"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Passed": 1,
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 2 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export.",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "22124",
+     "title": "High priority Entra recommendations are addressed",
+     "role": "direct",
+     "assessment_status": "Passed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_pass",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "compliant_verified",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "High Priority Entra Recommendations are addressed.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 338
+    },
+    {
+     "test_id": "21866",
+     "title": "All Microsoft Entra recommendations are addressed",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "",
+     "observed_summary": "Found 2 unaddressed Entra recommendations.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 217
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Address all high priority recommendations in the Microsoft Entra admin center",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/overview-recommendations",
+     "from_test": "22124"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D10-02",
+   "domain": "D10",
+   "name": "Entra logs routed to a monitoring platform",
+   "objective": "Retain and analyse identity logs for detection and investigation.",
+   "expected_state": "Diagnostic settings export all Microsoft Entra logs to a workspace/archive.",
+   "tier": "mandatory",
+   "technologies": [
+    "Azure Monitor",
+    "Microsoft Entra ID"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires a connected Azure subscription/workspace; ZTA reports not connected.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "21860"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 1 service not connected.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires a connected Azure subscription/workspace; ZTA reports not connected.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21860",
+     "title": "Diagnostic settings are configured for all Microsoft Entra logs",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 352
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure Microsoft Entra diagnostic settings",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/howto-configure-diagnostic-settings",
+     "from_test": "21860"
+    },
+    {
+     "text": "Integrate Microsoft Entra logs with Azure Monitor logs",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs",
+     "from_test": "21860"
+    },
+    {
+     "text": "Stream Microsoft Entra logs to an event hub",
+     "url": "https://learn.microsoft.com/entra/identity/monitoring-health/howto-stream-logs-to-event-hub",
+     "from_test": "21860"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D11-01",
+   "domain": "D11",
+   "name": "Guest sign-in sessions limited",
+   "objective": "Reduce the lifetime of external access sessions.",
+   "expected_state": "Conditional Access applies sign-in frequency to guests and external users.",
+   "tier": "recommended",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Conditional Access (Microsoft Entra ID P1).",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "21824"
+    ],
+    "related": [],
+    "unassessed": []
+   },
+   "test_status": {
+    "Failed": 1
+   },
+   "control_result": "Baseline deviation",
+   "assurance": "confirmed",
+   "result_reason": "1 of 1 direct test(s) deviate from the expected state.",
+   "applicability": "Unknown",
+   "applicability_reason": "All deviating tests are labelled by ZTA as requiring Entra ID P1; ZTA skipped other P1/P2 tests as not licensed, so the feature may be unavailable. Licence status cannot be confirmed from this export. Rule: Requires Conditional Access (Microsoft Entra ID P1).",
+   "licence_flag": "licence_dependent",
+   "evidence": [
+    {
+     "test_id": "21824",
+     "title": "Guests don't have long lived sign-in sessions",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "deviation",
+     "evidence_basis": "verified_config",
+     "evidence_note": "No Conditional Access policy targets guests. ZTA skipped 23 other P1 tests as NotLicensedEntraIDP1, so Conditional Access may be unavailable in this tenant.",
+     "observed_summary": "No Conditional Access policies are targeting guests or external users. Sign-in frequency for guests is not enforced.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 169
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure adaptive session lifetime policies",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/howto-conditional-access-session-lifetime",
+     "from_test": "21824"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D11-02",
+   "domain": "D11",
+   "name": "Token protection enforced",
+   "objective": "Mitigate token theft and replay.",
+   "expected_state": "Token protection Conditional Access policies are configured for sign-in activity.",
+   "tier": "advanced",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Entra ID P1.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "21941",
+     "21786"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 2 licence.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Entra ID P1.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21941",
+     "title": "Token protection policies are configured",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP1",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 278
+    },
+    {
+     "test_id": "21786",
+     "title": "User sign-in activity uses token protection",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP1",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 172
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure token protection in Conditional Access",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/concept-token-protection",
+     "from_test": "21941"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D11-03",
+   "domain": "D11",
+   "name": "Privileged users have short-lived sign-in sessions",
+   "objective": "Limit the exposure window of privileged sessions.",
+   "expected_state": "Privileged users are subject to short sign-in frequency via Conditional Access.",
+   "tier": "recommended",
+   "technologies": [
+    "Conditional Access"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Entra ID P1.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "21825"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 1 licence.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Entra ID P1.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "21825",
+     "title": "Privileged users have short-lived sign-in sessions",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedEntraIDP1",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 315
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Learn about Conditional Access adaptive session lifetime policies",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/concept-session-lifetime",
+     "from_test": "21825"
+    },
+    {
+     "text": "Configure sign-in frequency for privileged users with Conditional Access policies ",
+     "url": "https://learn.microsoft.com/entra/identity/conditional-access/howto-conditional-access-session-lifetime",
+     "from_test": "21825"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D12-01",
+   "domain": "D12",
+   "name": "Endpoint threat protection deployed",
+   "objective": "Detect and block malware and endpoint compromise.",
+   "expected_state": "Defender for Endpoint enrolment is enforced and Defender Antivirus policies (cloud protection, EDR block mode) are deployed.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Defender for Endpoint",
+    "Microsoft Defender Antivirus"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Defender for Endpoint / Intune licensing.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "24871",
+     "41060",
+     "24575",
+     "41059",
+     "41119"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 5 licence.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Defender for Endpoint / Intune licensing.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "24871",
+     "title": "Defender for Endpoint automatic enrollment is enforced to reduce risk from unmanaged Android threats",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedIntune",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Intune"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 37
+    },
+    {
+     "test_id": "41060",
+     "title": "Cloud-delivered protection is enabled in Microsoft Defender Antivirus",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "ATA"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 98
+    },
+    {
+     "test_id": "24575",
+     "title": "Defender Antivirus policies protect Windows devices from malware",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotLicensedIntune",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Intune"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 100
+    },
+    {
+     "test_id": "41059",
+     "title": "EDR in block mode is enabled when Microsoft Defender Antivirus is not the primary antivirus",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "WINDEFATP"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 137
+    },
+    {
+     "test_id": "41119",
+     "title": "Local modification of Microsoft Defender Antivirus policy is blocked",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "INTUNE_A"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 3
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Integrate Microsoft Defender for Endpoint with Intune and Onboard Devices",
+     "url": "https://learn.microsoft.com/intune/device-security/microsoft-defender/configure-integration",
+     "from_test": "24871"
+    },
+    {
+     "text": "Use Microsoft cloud-delivered protection",
+     "url": "https://learn.microsoft.com/en-us/defender-endpoint/cloud-protection-microsoft-defender-antivirus",
+     "from_test": "41060"
+    },
+    {
+     "text": "Turn on cloud protection",
+     "url": "https://learn.microsoft.com/en-us/defender-endpoint/enable-cloud-protection-microsoft-defender-antivirus",
+     "from_test": "41060"
+    },
+    {
+     "text": "Specify the cloud protection level",
+     "url": "https://learn.microsoft.com/en-us/defender-endpoint/specify-cloud-protection-level-microsoft-defender-antivirus",
+     "from_test": "41060"
+    },
+    {
+     "text": "Configure block at first sight",
+     "url": "https://learn.microsoft.com/en-us/defender-endpoint/configure-block-at-first-sight-microsoft-defender-antivirus",
+     "from_test": "41060"
+    },
+    {
+     "text": "Configure and validate Microsoft Defender Antivirus network connections",
+     "url": "https://learn.microsoft.com/en-us/defender-endpoint/configure-network-connections-microsoft-defender-antivirus",
+     "from_test": "41060"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D12-02",
+   "domain": "D12",
+   "name": "Email and collaboration threat protection configured",
+   "objective": "Reduce phishing and malware delivery through email.",
+   "expected_state": "Anti-phishing, Safe Links, anti-malware, anti-spam and ZAP are configured per recommended settings.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Defender for Office 365",
+    "Exchange Online"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Exchange Online / Defender for Office 365; ZTA reports some checks not connected.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "41033",
+     "41032",
+     "41029",
+     "41034",
+     "41039"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 2 licence, 3 service not connected.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Exchange Online / Defender for Office 365; ZTA reports some checks not connected.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "41033",
+     "title": "Anti-phishing policies in Microsoft Defender for Office 365 are configured with impersonation and spoof protection",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "ATP_ENTERPRISE"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 176
+    },
+    {
+     "test_id": "41032",
+     "title": "Safe Links policies in Microsoft Defender for Office 365 are configured to scan and block malicious URLs",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "ATP_ENTERPRISE"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 62
+    },
+    {
+     "test_id": "41029",
+     "title": "Anti-malware policies are configured according to recommended settings",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "EXCHANGE_S_STANDARD"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 135
+    },
+    {
+     "test_id": "41034",
+     "title": "Anti-spam (hosted content filter) policies are configured with recommended thresholds and actions",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "EXCHANGE_S_STANDARD"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 120
+    },
+    {
+     "test_id": "41039",
+     "title": "Zero-hour auto purge (ZAP) is enabled for malware, phishing, and spam in email",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "EXCHANGE_S_STANDARD"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 107
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Anti-phishing protection in Microsoft Defender for Office 365",
+     "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-protection-about",
+     "from_test": "41033"
+    },
+    {
+     "text": "Configure anti-phishing policies in Microsoft Defender for Office 365",
+     "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-mdo-configure",
+     "from_test": "41033"
+    },
+    {
+     "text": "Recommended settings for anti-phishing policies",
+     "url": "https://learn.microsoft.com/en-us/defender-office-365/recommended-settings-for-eop-and-office365#anti-phishing-policy-settings-in-microsoft-defender-for-office-365",
+     "from_test": "41033"
+    },
+    {
+     "text": "Spoof intelligence insight",
+     "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-spoofing-spoof-intelligence",
+     "from_test": "41033"
+    },
+    {
+     "text": "Set-AntiPhishPolicy",
+     "url": "https://learn.microsoft.com/en-us/powershell/module/exchange/set-antiphishpolicy",
+     "from_test": "41033"
+    },
+    {
+     "text": "Safe Links in Microsoft Defender for Office 365",
+     "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
+     "from_test": "41032"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D13-01",
+   "domain": "D13",
+   "name": "Sensitivity labels deployed and enforced",
+   "objective": "Classify and protect sensitive information.",
+   "expected_state": "Sensitivity labels are enabled for SharePoint/OneDrive, a default label is configured and label downgrades require justification.",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Purview Information Protection"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Purview Information Protection licensing.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "35005",
+     "35017",
+     "35018"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 3 licence.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Purview Information Protection licensing.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "35005",
+     "title": "Sensitivity labels are enabled for SharePoint and OneDrive",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "RMS_S_PREMIUM"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 149
+    },
+    {
+     "test_id": "35017",
+     "title": "A default sensitivity label is configured in label policies",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "RMS_S_PREMIUM"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 15
+    },
+    {
+     "test_id": "35018",
+     "title": "Users must provide justification to downgrade sensitivity labels",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "RMS_S_PREMIUM"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 24
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Enable sensitivity labels for files in SharePoint and OneDrive",
+     "url": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+     "from_test": "35005"
+    },
+    {
+     "text": "Publish sensitivity labels by creating a label policy",
+     "url": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+     "from_test": "35017"
+    },
+    {
+     "text": "Default label policy for Fabric and Power BI",
+     "url": "https://learn.microsoft.com/fabric/governance/sensitivity-label-default-label-policy",
+     "from_test": "35017"
+    },
+    {
+     "text": "What label policies can do",
+     "url": "https://learn.microsoft.com/purview/sensitivity-labels",
+     "from_test": "35018"
+    },
+    {
+     "text": "Review labeling activities in activity explorer",
+     "url": "https://learn.microsoft.com/purview/data-classification-activity-explorer-available-events",
+     "from_test": "35018"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D13-02",
+   "domain": "D13",
+   "name": "Data loss prevention policies enabled",
+   "objective": "Prevent exfiltration of sensitive data.",
+   "expected_state": "DLP policies are enabled (with Adaptive Protection where licensed).",
+   "tier": "recommended",
+   "technologies": [
+    "Microsoft Purview DLP"
+   ],
+   "rationale": "",
+   "applicability_rule": "Requires Microsoft Purview DLP licensing.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "35030",
+     "35032"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 2 licence.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Requires Microsoft Purview DLP licensing.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "35030",
+     "title": "Data loss prevention policies are enabled",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "EXCHANGE_S_ENTERPRISE"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 221
+    },
+    {
+     "test_id": "35032",
+     "title": "Adaptive Protection is enabled in data loss prevention policies",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "EXCHANGE_S_ENTERPRISE"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 195
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Create and configure DLP policies",
+     "url": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
+     "from_test": "35030"
+    },
+    {
+     "text": "Help dynamically mitigate risks with Adaptive Protection",
+     "url": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+     "from_test": "35032"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D15-01",
+   "domain": "D15",
+   "name": "Secure remote access through Entra Private Access configured",
+   "objective": "Replace broad network access with identity-aware, least-privilege access to private resources.",
+   "expected_state": "Quick Access is bound to a connector, private DNS/port 53 is handled for Private Access apps, Intelligent Local Access is configured, and connectors are healthy and redundant.",
+   "tier": "advanced",
+   "technologies": [
+    "Microsoft Entra Private Access (Global Secure Access)"
+   ],
+   "rationale": "",
+   "applicability_rule": "Optional product; applies only if the organisation uses Entra Private Access.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "25393",
+     "25400",
+     "25405"
+    ],
+    "related": [],
+    "unassessed": [
+     "25466",
+     "25391",
+     "25392",
+     "25395",
+     "25481"
+    ]
+   },
+   "test_status": {
+    "Failed": 1,
+    "Investigate": 1,
+    "Error": 1
+   },
+   "control_result": "Unable to determine",
+   "assurance": "none",
+   "result_reason": "ZTA could not read the configuration (API error / insufficient permissions / no evidence).",
+   "applicability": "Unknown",
+   "applicability_reason": "Configuration could not be read; applicability not established. Rule: Optional product; applies only if the organisation uses Entra Private Access.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "25393",
+     "title": "Quick Access is enabled and bound to a connector",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "AAD_PREMIUM",
+      "Entra_Premium_Private_Access"
+     ],
+     "outcome": "unable",
+     "evidence_basis": "retrieval_error",
+     "evidence_note": "HTTP 403 retrieving Private Access forwarding profile; configuration not read.",
+     "observed_summary": "Unable to determine Quick Access status. An error occurred while retrieving the Private Access forwarding profile: GET https://graph.microsoft.com/beta/networkAccess/forwardingProfiles",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 277
+    },
+    {
+     "test_id": "25400",
+     "title": "Is port 53 published or private DNS configured for Private Access applications",
+     "role": "direct",
+     "assessment_status": "Investigate",
+     "skip_reason": null,
+     "evidence_state": "unable_to_determine",
+     "original_severity": "Low",
+     "minimum_license": [
+      "AAD_PREMIUM",
+      "Entra_Premium_Private_Access"
+     ],
+     "outcome": "unable",
+     "evidence_basis": "retrieval_error",
+     "evidence_note": "Unable to retrieve Private Access forwarding profile (API error or permissions).",
+     "observed_summary": "Unable to retrieve Private Access forwarding profile due to API error or insufficient permissions.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 173
+    },
+    {
+     "test_id": "25405",
+     "title": "Intelligent Local Access is enabled and configured",
+     "role": "direct",
+     "assessment_status": "Error",
+     "skip_reason": null,
+     "evidence_state": "unable_to_determine",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "P1"
+     ],
+     "outcome": "unable",
+     "evidence_basis": "retrieval_error",
+     "evidence_note": "HTTP 403 retrieving private networks; configuration not read.",
+     "observed_summary": "Test 25405 failed due to an unexpected error.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 218
+    },
+    {
+     "test_id": "25466",
+     "title": "At least two Private Access connectors are active and healthy per connector group",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotApplicable",
+     "evidence_state": "not_applicable",
+     "original_severity": "High",
+     "minimum_license": [
+      "Entra_Premium_Private_Access"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 27
+    },
+    {
+     "test_id": "25391",
+     "title": "Private network connectors are active and healthy to maintain Zero Trust access to internal resources",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Entra_Premium_Private_Access"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 249
+    },
+    {
+     "test_id": "25392",
+     "title": "Private network connectors are running the latest version",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "Medium",
+     "minimum_license": [
+      "Entra_Premium_Private_Access"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 225
+    },
+    {
+     "test_id": "25395",
+     "title": "Entra Private Access Application segments are defined to enforce least-privilege access",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Entra_Premium_Private_Access"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 331
+    },
+    {
+     "test_id": "25481",
+     "title": "All Private Access apps have user or group assignments",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Entra_Premium_Private_Access"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 1
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure Quick Access for Global Secure Access",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-quick-access",
+     "from_test": "25393"
+    },
+    {
+     "text": "Configure private network connectors for Global Secure Access",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-connectors",
+     "from_test": "25393"
+    },
+    {
+     "text": "Enable the Private Access traffic forwarding profile",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-private-access-profile",
+     "from_test": "25393"
+    },
+    {
+     "text": "Review Microsoft Entra Private Access concepts",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/concept-private-access",
+     "from_test": "25393"
+    },
+    {
+     "text": "Configure per-app access with application segments",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-per-app-access",
+     "from_test": "25400"
+    },
+    {
+     "text": "Enable Intelligent Local Network",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/enable-intelligent-local-access",
+     "from_test": "25405"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D15-02",
+   "domain": "D15",
+   "name": "Secure Internet Access traffic protection configured",
+   "objective": "Inspect and filter outbound web traffic and prevent data exfiltration.",
+   "expected_state": "Web content filtering blocks high-risk categories, TLS inspection certificates are valid, and file-transfer policies are defined.",
+   "tier": "advanced",
+   "technologies": [
+    "Microsoft Entra Internet Access (Global Secure Access)"
+   ],
+   "rationale": "",
+   "applicability_rule": "Optional product; applies only if the organisation uses Entra Internet Access.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [
+     "27000",
+     "27002",
+     "25413"
+    ],
+    "related": [],
+    "unassessed": [
+     "25407"
+    ]
+   },
+   "test_status": {
+    "Failed": 3
+   },
+   "control_result": "Unable to determine",
+   "assurance": "none",
+   "result_reason": "ZTA could not read the configuration (API error / insufficient permissions / no evidence).",
+   "applicability": "Unknown",
+   "applicability_reason": "Configuration could not be read; applicability not established. Rule: Optional product; applies only if the organisation uses Entra Internet Access.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "27000",
+     "title": "Web content filtering blocks high-risk categories",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Entra_Premium_Internet_Access"
+     ],
+     "outcome": "unable",
+     "evidence_basis": "retrieval_error",
+     "evidence_note": "HTTP 403 retrieving filtering policies; configuration not read.",
+     "observed_summary": "Failed to retrieve necessary data for assessment.",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 80
+    },
+    {
+     "test_id": "27002",
+     "title": "TLS inspection certificates have sufficient validity period to prevent service disruption",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Entra_Premium_Internet_Access"
+     ],
+     "outcome": "unable",
+     "evidence_basis": "retrieval_error",
+     "evidence_note": "HTTP 403 retrieving TLS inspection policies; configuration not read.",
+     "observed_summary": "Unable to retrieve TLS inspection certificates due to error:",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 16
+    },
+    {
+     "test_id": "25413",
+     "title": "File transfer policies are configured to prevent data exfiltration",
+     "role": "direct",
+     "assessment_status": "Failed",
+     "skip_reason": null,
+     "evidence_state": "evaluated_fail",
+     "original_severity": "High",
+     "minimum_license": [
+      "Entra_Premium_Internet_Access"
+     ],
+     "outcome": "unable",
+     "evidence_basis": "retrieval_error",
+     "evidence_note": "Global Secure Access API returned Forbidden; configuration not read.",
+     "observed_summary": "Unable to query Global Secure Access API endpoints. This may indicate the feature is not available in your tenant or the API has changed. Error: Response status code does not indicate success: Forbidden (Forbidden).",
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 193
+    },
+    {
+     "test_id": "25407",
+     "title": "Web content filtering integrates with Conditional Access",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NoCompatibleLicenseFound",
+     "evidence_state": "not_assessed_licence",
+     "original_severity": "High",
+     "minimum_license": [
+      "Entra_Premium_Internet_Access"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 32
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Configure web content filtering",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering",
+     "from_test": "27000"
+    },
+    {
+     "text": "Global Secure Access web content filtering categories",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/reference-web-content-filtering-categories",
+     "from_test": "27000"
+    },
+    {
+     "text": "Enable the Internet Access traffic forwarding profile",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-manage-internet-access-profile",
+     "from_test": "27000"
+    },
+    {
+     "text": "Configure Transport Layer Security inspection settings",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-transport-layer-security-settings",
+     "from_test": "27002"
+    },
+    {
+     "text": "Active Directory Certificate Services (ADCS)",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/scripts/powershell-active-directory-certificate-service",
+     "from_test": "27002"
+    },
+    {
+     "text": "OpenSSL",
+     "url": "https://learn.microsoft.com/entra/global-secure-access/scripts/powershell-open-secure-sockets-layer",
+     "from_test": "27002"
+    }
+   ]
+  },
+  {
+   "id": "ORB-D15-03",
+   "domain": "D15",
+   "name": "Perimeter protection for Azure workloads (firewall, WAF, DDoS)",
+   "objective": "Protect internet-facing and outbound workload traffic.",
+   "expected_state": "Azure Firewall IDPS in deny mode, WAF in prevention mode with managed rule sets, DDoS protection and diagnostic logging are enabled.",
+   "tier": "recommended",
+   "technologies": [
+    "Azure Firewall",
+    "Azure WAF",
+    "Azure DDoS Protection"
+   ],
+   "rationale": "",
+   "applicability_rule": "Applies only to organisations running Azure network workloads; ZTA reports Azure not connected.",
+   "related_controls": [],
+   "assessment_mapping": {
+    "direct": [],
+    "related": [],
+    "unassessed": [
+     "25533",
+     "25539",
+     "25541",
+     "25543",
+     "26883",
+     "26884",
+     "25535"
+    ]
+   },
+   "test_status": "Not assessed",
+   "control_result": "Insufficient evidence",
+   "assurance": "none",
+   "result_reason": "No ZTA test for this control was evaluated: 7 service not connected.",
+   "applicability": "Unknown",
+   "applicability_reason": "Control not assessed in this export; applicability depends on licensing/service connection. Rule: Applies only to organisations running Azure network workloads; ZTA reports Azure not connected.",
+   "licence_flag": null,
+   "evidence": [
+    {
+     "test_id": "25533",
+     "title": "DDoS Protection is enabled for all Public IP Addresses in VNETs",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "DDoS_Network_Protection",
+      "DDoS_IP_Protection"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 23
+    },
+    {
+     "test_id": "25539",
+     "title": "IDPS Inspection is Enabled in Deny Mode on Azure Firewall",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "Azure_Firewall_Premium"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 25
+    },
+    {
+     "test_id": "25541",
+     "title": "Application Gateway WAF is Enabled in Prevention mode",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "Azure WAF",
+      "Azure Application Gateway Standard SKU"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 117
+    },
+    {
+     "test_id": "25543",
+     "title": "Azure Front Door WAF is Enabled in Prevention Mode",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "Azure WAF on Azure Front Door Premium SKU",
+      "Azure Standard SKU"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 110
+    },
+    {
+     "test_id": "26883",
+     "title": "Default rule set is assigned in Azure Front Door WAF",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "Azure WAF"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 43
+    },
+    {
+     "test_id": "26884",
+     "title": "Bot protection rule set is enabled and assigned in Azure Front Door WAF",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "Azure_Front_Door_Premium"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 28
+    },
+    {
+     "test_id": "25535",
+     "title": "Outbound traffic from VNET integrated workloads is routed through Azure Firewall",
+     "role": "unassessed",
+     "assessment_status": "Skipped",
+     "skip_reason": "NotConnectedToService",
+     "evidence_state": "not_assessed_service_not_connected",
+     "original_severity": "High",
+     "minimum_license": [
+      "Azure_Firewall_Basic",
+      "Azure_Firewall_Standard",
+      "Azure_Firewall_Premium"
+     ],
+     "outcome": null,
+     "evidence_basis": null,
+     "evidence_note": null,
+     "observed_summary": null,
+     "source_file": "ZeroTrustReport/ZeroTrustReport/zt-export/ZeroTrustAssessmentReport.json",
+     "source_index": 39
+    }
+   ],
+   "microsoft_guidance": [
+    {
+     "text": "Azure DDoS Protection overview",
+     "url": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
+     "from_test": "25533"
+    },
+    {
+     "text": "Quickstart: Create and configure Azure DDoS Network Protection using Azure portal",
+     "url": "https://learn.microsoft.com/en-us/azure/ddos-protection/manage-ddos-protection",
+     "from_test": "25533"
+    },
+    {
+     "text": "Quickstart: Create and configure Azure DDoS IP Protection using Azure portal",
+     "url": "https://learn.microsoft.com/en-us/azure/ddos-protection/manage-ddos-ip-protection-portal",
+     "from_test": "25533"
+    },
+    {
+     "text": "Azure DDoS Protection SKU comparison",
+     "url": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-sku-comparison",
+     "from_test": "25533"
+    },
+    {
+     "text": "Enable IDPS in Alert and Deny mode in Azure Firewall Premium",
+     "url": "https://learn.microsoft.com/azure/firewall/premium-features",
+     "from_test": "25539"
+    },
+    {
+     "text": "Configure WAF on Azure Application Gateway",
+     "url": "https://learn.microsoft.com/azure/web-application-firewall/ag/ag-overview",
+     "from_test": "25541"
+    }
+   ]
+  }
+ ],
+ "domain_rollup_inputs": {
+  "D01": {
+   "controls": 2,
+   "Baseline deviation": 1,
+   "Baseline compliant": 1
+  },
+  "D02": {
+   "controls": 8,
+   "Baseline compliant": 3,
+   "Baseline deviation": 5
+  },
+  "D03": {
+   "controls": 5,
+   "Baseline compliant": 3,
+   "Baseline deviation": 1,
+   "Insufficient evidence": 1
+  },
+  "D04": {
+   "controls": 2,
+   "Insufficient evidence": 2
+  },
+  "D05": {
+   "controls": 5,
+   "Baseline deviation": 3,
+   "Not applicable": 1,
+   "Insufficient evidence": 1
+  },
+  "D06": {
+   "controls": 5,
+   "Baseline deviation": 4,
+   "Baseline compliant": 1
+  },
+  "D07": {
+   "controls": 7,
+   "Baseline deviation": 4,
+   "Baseline compliant": 3
+  },
+  "D08": {
+   "controls": 2,
+   "Insufficient evidence": 2
+  },
+  "D09": {
+   "controls": 1,
+   "Baseline deviation": 1
+  },
+  "D10": {
+   "controls": 2,
+   "Baseline deviation": 1,
+   "Insufficient evidence": 1
+  },
+  "D11": {
+   "controls": 3,
+   "Baseline deviation": 1,
+   "Insufficient evidence": 2
+  },
+  "D12": {
+   "controls": 2,
+   "Insufficient evidence": 2
+  },
+  "D13": {
+   "controls": 2,
+   "Insufficient evidence": 2
+  },
+  "D15": {
+   "controls": 3,
+   "Unable to determine": 2,
+   "Insufficient evidence": 1
+  }
+ },
+ "results_summary": {
+  "Baseline deviation": 21,
+  "Baseline compliant": 11,
+  "Insufficient evidence": 14,
+  "Not applicable": 1,
+  "Unable to determine": 2
+ },
+ "applicability_summary": {
+  "Applicable": 21,
+  "Unknown": 27,
+  "N/A": 1
+ },
+ "assurance_summary": {
+  "confirmed": 19,
+  "verified": 9,
+  "none": 16,
+  "n/a": 1,
+  "low_confidence": 2,
+  "no_objects_in_scope": 2
+ },
+ "validation": {
+  "checks": [
+   {
+    "check": "unique control IDs",
+    "passed": true,
+    "detail": "49 controls"
+   },
+   {
+    "check": "every evaluated test mapped directly to >=1 control",
+    "passed": true,
+    "detail": "unmapped=[]"
+   },
+   {
+    "check": "every referenced test ID exists in the assessment",
+    "passed": true,
+    "detail": "unknown=[]"
+   },
+   {
+    "check": "every evaluated test has an evidence annotation",
+    "passed": true,
+    "detail": "missing=[]"
+   },
+   {
+    "check": "no evaluated test listed as 'unassessed'",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "check": "no duplicate direct-test sets between controls",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "check": "no control without any mapped test",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "check": "no problems building results",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "all_passed": true
+ },
+ "mapping_stats": {
+  "evaluated_tests": 68,
+  "tests_in_multiple_controls": {
+   "21803": [
+    "ORB-D02-08",
+    "ORB-D09-01"
+   ],
+   "21838": [
+    "ORB-D02-01",
+    "ORB-D03-01"
+   ],
+   "21839": [
+    "ORB-D02-01",
+    "ORB-D03-01"
+   ],
+   "21866": [
+    "ORB-D03-03",
+    "ORB-D06-01",
+    "ORB-D10-01"
+   ]
+  },
+  "non_evaluated_tests_linked_to_controls": 53,
+  "non_evaluated_tests_not_linked": 238,
+  "unlinked_ai_tagged_tests_flagged_future_domain": 45
+ }
+}

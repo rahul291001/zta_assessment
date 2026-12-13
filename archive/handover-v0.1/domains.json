@@ -1,0 +1,24 @@
+{
+ "version": "0.2.0-draft",
+ "note": "D01-D13 individual domains; D14 is a computed roll-up (owns no controls); D15 Network Security added. AI/Agent Security is a deferred future domain: relevant ZTA tests are captured under the closest existing domain and flagged.",
+ "domains": {
+  "D01": "Identity and Access Management",
+  "D02": "Authentication and MFA",
+  "D03": "Privileged Identity Management",
+  "D04": "Conditional Access",
+  "D05": "Device Identity and Device Compliance",
+  "D06": "Application Security and Permissions",
+  "D07": "Enterprise Applications and Multitenant / External Access",
+  "D08": "Identity Protection and Risk Management",
+  "D09": "Self-Service Password Reset",
+  "D10": "Logging, Monitoring and Audit",
+  "D11": "Token Protection and Session Security",
+  "D12": "Microsoft Defender and Security Operations",
+  "D13": "Information Protection and Data Security",
+  "D14": "Zero Trust Architecture and Security Posture (roll-up)",
+  "D15": "Network Security"
+ },
+ "future_domains": {
+  "FUT-AI": "AI and Agent Security (deferred; not scored in MVP)"
+ }
+}

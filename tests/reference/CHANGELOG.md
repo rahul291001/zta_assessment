@@ -1,0 +1,264 @@
+
+## 2026-11-28 - P8 initial reference expectations (owner approval 2026-11-28); state after P1-P7, including the approved P4 partial-evidence change
+- ref-1-first-tenant: 16 change(s)
+  - `/analysis_output_hashes: unexpected {'baseline_assessment.json': '15137e8c049b4aed3105fccd153b99ee2dee4fccdf8a04933e2cfe602a52fc65', 'compatibility.json': '9ef4`
+  - `/by_evidence_state: unexpected {'evaluated_fail': 34, 'evaluated_pass': 32, 'not_applicable': 3, 'not_assessed_licence': 200, 'not_assessed_not_implemented': 34`
+  - `/by_status: unexpected {'Error': 1, 'Failed': 34, 'Investigate': 1, 'Passed': 32, 'Planned': 34, 'Skipped': 257}`
+  - `/catalogue_drift: unexpected {'missing': 0, 'unknown': {'evaluated': [], 'not_evaluated': []}}`
+  - `/catalogue_version: unexpected '0.2.0'`
+  - `/compatibility_warning_codes: unexpected {}`
+  - `/compatible: unexpected True`
+  - `/controls: unexpected {'ORB-D01-01': ['Baseline deviation', 'confirmed', '1/2'], 'ORB-D01-02': ['Baseline compliant', 'verified', '1/1'], 'ORB-D01-03': ['Insuff`
+  - `/correlation_groups: unexpected [['SC-AUTHENTICATIONMETHODSPOLICY', 'evidenced_shared_configuration', ['ORB-D02-03', 'ORB-D02-04', 'ORB-D02-05']], ['SC-AUTHORIZ`
+  - `/evidence_basis: unexpected {'21771': 'no_objects_in_scope', '21772': 'no_objects_in_scope', '21773': 'no_objects_in_scope', '21774': 'verified_config', '21775'`
+  - `/log_only: unexpected 3`
+  - `/prioritisation: unexpected {'correlated': {'top': [['SC-AUTHORIZATIONPOLICY', 1.242], ['SC-DEVICEREGISTRATIONPOLICY', 0.9632], ['ORB-D03-03', 0.875], ['SC-AUTH`
+  - `/redundant_controls: unexpected ['ORB-D10-01']`
+  - `/results_summary: unexpected {'Baseline compliant': 11, 'Baseline deviation': 21, 'Insufficient evidence': 34, 'Not applicable': 1, 'Unable to determine': 2}`
+  - `/schema_profile: unexpected 'zta-3.x'`
+  - `/tests: unexpected 359`
+- syn-logs: 16 change(s)
+  - `/analysis_output_hashes: unexpected {'baseline_assessment.json': '4937a03cef4f6a4f46abfd2678062421e51f0aa8668eca757d849e88a28fa964', 'compatibility.json': '19a8`
+  - `/by_evidence_state: unexpected {'evaluated_fail': 4, 'evaluated_pass': 2, 'not_assessed_licence': 1, 'not_assessed_not_implemented': 1, 'not_assessed_other': 1}`
+  - `/by_status: unexpected {'Failed': 4, 'Passed': 2, 'Planned': 1, 'Skipped': 2}`
+  - `/catalogue_drift: unexpected {'missing': 330, 'unknown': {'evaluated': [], 'not_evaluated': []}}`
+  - `/catalogue_version: unexpected '0.2.0'`
+  - `/compatibility_warning_codes: unexpected {'catalogue_tests_missing_from_export': 1, 'rules_not_validated_for_version': 6, 'unrecognised_skip_code': 1, 'unvalida`
+  - `/compatible: unexpected True`
+  - `/controls: unexpected {'ORB-D01-01': ['Baseline deviation', 'confirmed', '1/2'], 'ORB-D01-02': ['Insufficient evidence', 'none', '0/2'], 'ORB-D01-03': ['Insuffi`
+  - `/correlation_groups: unexpected [['SC-AUTHORIZATIONPOLICY', 'evidenced_shared_configuration', ['ORB-D01-01', 'ORB-D06-01']]]`
+  - `/evidence_basis: unexpected {'21776': 'verified_config', '21787': 'verified_config', '21874': 'no_evidence_captured', '21877': 'verified_config', '21885': 'veri`
+  - `/log_only: unexpected 1`
+  - `/prioritisation: unexpected {'correlated': {'top': [['SC-AUTHORIZATIONPOLICY', 1.129]], 'backup': [], 'top_statement': 'Only 1 distinct issues qualify for the T`
+  - `/redundant_controls: unexpected []`
+  - `/results_summary: unexpected {'Baseline compliant': 2, 'Baseline deviation': 2, 'Insufficient evidence': 63, 'Unable to determine': 2}`
+  - `/schema_profile: unexpected 'zta-3.x'`
+  - `/tests: unexpected 9`
+- syn-logs-new-test: 16 change(s)
+  - `/analysis_output_hashes: unexpected {'baseline_assessment.json': 'f70f472523915e3b49b160c346a83f678f8b08ca80d21a2f9fa1f2cfcd33313b', 'compatibility.json': '563a`
+  - `/by_evidence_state: unexpected {'evaluated_fail': 5, 'evaluated_pass': 2, 'not_assessed_licence': 1, 'not_assessed_not_implemented': 1, 'not_assessed_other': 1}`
+  - `/by_status: unexpected {'Failed': 5, 'Passed': 2, 'Planned': 1, 'Skipped': 2}`
+  - `/catalogue_drift: unexpected {'missing': 330, 'unknown': {'evaluated': ['99901'], 'not_evaluated': []}}`
+  - `/catalogue_version: unexpected '0.2.0'`
+  - `/compatibility_warning_codes: unexpected {'catalogue_tests_missing_from_export': 1, 'rules_not_validated_for_version': 6, 'unknown_test_evaluated': 1, 'unrecogn`
+  - `/compatible: unexpected True`
+  - `/controls: unexpected {'ORB-D01-01': ['Baseline deviation', 'confirmed', '1/2'], 'ORB-D01-02': ['Insufficient evidence', 'none', '0/2'], 'ORB-D01-03': ['Insuffi`
+  - `/correlation_groups: unexpected [['SC-AUTHORIZATIONPOLICY', 'evidenced_shared_configuration', ['ORB-D01-01', 'ORB-D06-01']]]`
+  - `/evidence_basis: unexpected {'21776': 'verified_config', '21787': 'verified_config', '21874': 'no_evidence_captured', '21877': 'verified_config', '21885': 'veri`
+  - `/log_only: unexpected 1`
+  - `/prioritisation: unexpected {'correlated': {'top': [['SC-AUTHORIZATIONPOLICY', 1.129]], 'backup': [], 'top_statement': 'Only 1 distinct issues qualify for the T`
+  - `/redundant_controls: unexpected []`
+  - `/results_summary: unexpected {'Baseline compliant': 2, 'Baseline deviation': 2, 'Insufficient evidence': 63, 'Unable to determine': 2}`
+  - `/schema_profile: unexpected 'zta-3.x'`
+  - `/tests: unexpected 10`
+- syn-no-logs-new-test: 16 change(s)
+  - `/analysis_output_hashes: unexpected {'baseline_assessment.json': '71466f008eccb6c0d895825a32a1f3dd79e99a78bc43e238b452806afc246ca6', 'compatibility.json': '9a03`
+  - `/by_evidence_state: unexpected {'evaluated_fail': 5, 'evaluated_pass': 2, 'not_assessed_licence': 1, 'not_assessed_not_implemented': 1, 'not_assessed_other': 1}`
+  - `/by_status: unexpected {'Failed': 5, 'Passed': 2, 'Planned': 1, 'Skipped': 2}`
+  - `/catalogue_drift: unexpected {'missing': 331, 'unknown': {'evaluated': ['99901'], 'not_evaluated': []}}`
+  - `/catalogue_version: unexpected '0.2.0'`
+  - `/compatibility_warning_codes: unexpected {'catalogue_tests_missing_from_export': 1, 'logs_absent': 1, 'rules_not_validated_for_version': 6, 'unknown_test_evalua`
+  - `/compatible: unexpected True`
+  - `/controls: unexpected {'ORB-D01-01': ['Baseline deviation', 'confirmed', '1/2'], 'ORB-D01-02': ['Insufficient evidence', 'none', '0/2'], 'ORB-D01-03': ['Insuffi`
+  - `/correlation_groups: unexpected []`
+  - `/evidence_basis: unexpected {'21776': 'verified_config', '21787': 'verified_config', '21874': 'no_evidence_captured', '21877': 'verified_config', '21885': 'veri`
+  - `/log_only: unexpected 0`
+  - `/prioritisation: unexpected {'correlated': {'top': [['ORB-D06-01', 1.0], ['ORB-D01-01', 0.86]], 'backup': [], 'top_statement': 'Only 2 distinct issues qualify f`
+  - `/redundant_controls: unexpected []`
+  - `/results_summary: unexpected {'Baseline compliant': 2, 'Baseline deviation': 2, 'Insufficient evidence': 63, 'Unable to determine': 2}`
+  - `/schema_profile: unexpected 'zta-3.x'`
+  - `/tests: unexpected 10`
+
+## 2026-11-28 - Add synthetic licensed-like reference dataset (D-031, owner clarification 2026-11-28); no engine change
+- syn-rich-licensed-like: 16 change(s)
+  - `/analysis_output_hashes: unexpected {'baseline_assessment.json': 'a9684dc5fcf9294636bf68d1dc2c2377df7bf52a86654b42d3b9b429ca991ed4', 'compatibility.json': 'fbf4`
+  - `/by_evidence_state: unexpected {'evaluated_fail': 116, 'evaluated_pass': 184, 'not_assessed_licence': 25, 'not_assessed_service_not_connected': 15}`
+  - `/by_status: unexpected {'Failed': 116, 'Passed': 184, 'Skipped': 40}`
+  - `/catalogue_drift: unexpected {'missing': 0, 'unknown': {'evaluated': [], 'not_evaluated': []}}`
+  - `/catalogue_version: unexpected '0.2.0'`
+  - `/compatibility_warning_codes: unexpected {}`
+  - `/compatible: unexpected True`
+  - `/controls: unexpected {'ORB-D01-01': ['Baseline deviation', 'confirmed', '2/2'], 'ORB-D01-02': ['Baseline deviation', 'confirmed', '2/2'], 'ORB-D01-03': ['Basel`
+  - `/correlation_groups: unexpected [['SC-AUTHENTICATIONMETHODSPOLICY', 'evidenced_shared_configuration', ['ORB-D02-01', 'ORB-D02-04', 'ORB-D02-05', 'ORB-D02-07', '`
+  - `/evidence_basis: unexpected {'21770': 'verified_config', '21771': 'verified_config', '21773': 'verified_config', '21774': 'verified_config', '21775': 'verified_`
+  - `/log_only: unexpected 0`
+  - `/prioritisation: unexpected {'correlated': {'top': [['SC-AUTHORIZATIONPOLICY', 1.1617], ['SC-CONDITIONALACCESS-POLICIES', 1.0686], ['ORB-D03-03', 1.0], ['SC-DEV`
+  - `/redundant_controls: unexpected []`
+  - `/results_summary: unexpected {'Baseline compliant': 12, 'Baseline deviation': 53, 'Insufficient evidence': 4}`
+  - `/schema_profile: unexpected 'zta-3.x'`
+  - `/tests: unexpected 340`
+
+## 2026-11-28 - R1/H3 (owner approval 2026-11-28): compatibility.json gains a 'redaction' coverage section; investigated - no change to results, evidence, scoring, correlation or ranking
+- ref-1-first-tenant: 1 change(s)
+  - `/analysis_output_hashes/compatibility.json: expected '9ef49426f33ce7c813e47d14ec1cece0b2172b28fd5cb3b1c94847be3db36ac9' got 'dab30783e879685e3f9685c3cd0b30e7dee`
+- syn-logs: 1 change(s)
+  - `/analysis_output_hashes/compatibility.json: expected '19a85188bb4db1001af72bc72c413ee5b51c4022328ecbde061a852f970b23d6' got 'cd0d6ee8e7603ed208875232a84de7a8ba8`
+- syn-logs-new-test: 1 change(s)
+  - `/analysis_output_hashes/compatibility.json: expected '563a0c28e5838954d52073350dd381d6c04d4d2a807a6fe4501abbdd8e7af78c' got '28a32ccde2c471f5c2acc7af77cac001275`
+- syn-no-logs-new-test: 1 change(s)
+  - `/analysis_output_hashes/compatibility.json: expected '9a0386396bb48b80cedd6954bf16bdab99e752fbd208084c2ea6309bc22213b7' got '55b0b7cfd95238af93779f7389fe793aafe`
+- syn-rich-licensed-like: 1 change(s)
+  - `/analysis_output_hashes/compatibility.json: expected 'fbf402902f25cd041702d9e21575bd52ba66d02a2661d5e10ce699b5c6110c42' got '6f66d9bc85064816390d65e394b2b3cc3fb`
+
+## 2026-11-28 - R1/L5 (owner approval 2026-11-28): new output test_data_source_evidence.json (log file + line per Graph resource); investigated - no change to results, evidence, scoring, correlation or ranking
+- ref-1-first-tenant: 1 change(s)
+  - `/analysis_output_hashes/test_data_source_evidence.json: unexpected '58a7cbaf5fa00890deaef4695f22791aa60c6638bcfa16ad540c636164275f1b'`
+- syn-logs: 1 change(s)
+  - `/analysis_output_hashes/test_data_source_evidence.json: unexpected '45ab10c7d3f7e6f49ebadd45802ecc7e26208dff195fa7d78ef51c0ff3622dee'`
+- syn-logs-new-test: 1 change(s)
+  - `/analysis_output_hashes/test_data_source_evidence.json: unexpected '727b1b41e7b55a0721b56368675b010f9ff9a58b53421d01a753e9775aa2fa1b'`
+- syn-no-logs-new-test: 1 change(s)
+  - `/analysis_output_hashes/test_data_source_evidence.json: unexpected 'ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356'`
+- syn-rich-licensed-like: 1 change(s)
+  - `/analysis_output_hashes/test_data_source_evidence.json: unexpected 'b0a3e4648561846e4e6a4bc1b92e7317af0c4d5e16ce14bca3029505f14f3614'`
+
+## 2026-11-28 - Owner decisions 2026-11-28: M3 evidence rules 0.2.0 (access_limited; version string only, no basis/result/ranking change) and disclosed redaction limitation (compatibility warning redaction_incomplete + coverage fields; result text not withheld)
+- ref-1-first-tenant: 4 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '15137e8c049b4aed3105fccd153b99ee2dee4fccdf8a04933e2cfe602a52fc65' got 'a9426a2cf5e677f072e5eb75bd9a9`
+  - `/analysis_output_hashes/compatibility.json: expected 'dab30783e879685e3f9685c3cd0b30e7dee0386e14aea7ed654045e5f6a02577' got '51da878b5c542632e696f40b7bef44fa72a`
+  - `/analysis_output_hashes/evidence_quality.json: expected '8e903e9ed242348c7fee12333caf53dabd0b4f8c2c2a90f7f12b1d30e29378f3' got '34009cacd8ca032d868f3f24b79fb093`
+  - `/compatibility_warning_codes/redaction_incomplete: unexpected 1`
+
+## 2026-11-28 - Owner decisions 2026-11-28: M3 evidence rules 0.2.0 (access_limited; version string only, no basis/result/ranking change) and disclosed redaction limitation (compatibility warning redaction_incomplete + coverage fields; result text not withheld)
+- syn-logs: 4 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '4937a03cef4f6a4f46abfd2678062421e51f0aa8668eca757d849e88a28fa964' got '9f5601ac32f49ea166f53bd30747b`
+  - `/analysis_output_hashes/compatibility.json: expected 'cd0d6ee8e7603ed208875232a84de7a8ba837a669638975457c688fdd8de3cb6' got '44d41a8580bf581b0781cfe5c681936cf97`
+  - `/analysis_output_hashes/evidence_quality.json: expected '07b7aeb0004384168ba7aa671145ea3c03370fcccfa41c0b7991c8f1e110fdee' got '4be80f11a0449639949baf5762ed7b2a`
+  - `/compatibility_warning_codes/redaction_incomplete: unexpected 1`
+
+## 2026-11-28 - Owner decisions 2026-11-28: M3 evidence rules 0.2.0 (access_limited; version string only, no basis/result/ranking change) and disclosed redaction limitation (compatibility warning redaction_incomplete + coverage fields; result text not withheld)
+- syn-logs-new-test: 4 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected 'f70f472523915e3b49b160c346a83f678f8b08ca80d21a2f9fa1f2cfcd33313b' got 'ff633c302f8e35e9119fa819b7210`
+  - `/analysis_output_hashes/compatibility.json: expected '28a32ccde2c471f5c2acc7af77cac0012755ccdf3e72a47cb8ec55f19e33346f' got '06d5dcc5dc16cf2f8a722710ee988756e6d`
+  - `/analysis_output_hashes/evidence_quality.json: expected '9500d9f0d86ffb55e421a3f81465e6458a7c0175fae16fbcae9fcb0fa93c7dbb' got 'bfc879fb6fed6ab64b9fe8678995df13`
+  - `/compatibility_warning_codes/redaction_incomplete: unexpected 1`
+
+## 2026-11-28 - Owner decisions 2026-11-28: M3 evidence rules 0.2.0 (access_limited; version string only, no basis/result/ranking change) and disclosed redaction limitation (compatibility warning redaction_incomplete + coverage fields; result text not withheld)
+- syn-no-logs-new-test: 4 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '71466f008eccb6c0d895825a32a1f3dd79e99a78bc43e238b452806afc246ca6' got 'e2d264338ff3a30f18ceb22d4715a`
+  - `/analysis_output_hashes/compatibility.json: expected '55b0b7cfd95238af93779f7389fe793aafe6038d5303d124c7bb13230aac94d5' got 'c228c16e0cb6d14f1d6e99395eb2fc95aa0`
+  - `/analysis_output_hashes/evidence_quality.json: expected '9500d9f0d86ffb55e421a3f81465e6458a7c0175fae16fbcae9fcb0fa93c7dbb' got 'bfc879fb6fed6ab64b9fe8678995df13`
+  - `/compatibility_warning_codes/redaction_incomplete: unexpected 1`
+
+## 2026-11-28 - Owner decisions 2026-11-28: M3 evidence rules 0.2.0 (access_limited; version string only, no basis/result/ranking change) and disclosed redaction limitation (compatibility warning redaction_incomplete + coverage fields; result text not withheld)
+- syn-rich-licensed-like: 4 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected 'a9684dc5fcf9294636bf68d1dc2c2377df7bf52a86654b42d3b9b429ca991ed4' got 'd262e1bd5feba338c0e875d21896b`
+  - `/analysis_output_hashes/compatibility.json: expected '6f66d9bc85064816390d65e394b2b3cc3fb33dcd11aa6946c2b6adb5cd0a3238' got '619de9f6ad9b1c77bb7fa56367bdb06da57`
+  - `/analysis_output_hashes/evidence_quality.json: expected '413f7a56938a950290fe6d8d5f00fd47accef994f968df317026192e1bb0065d' got 'ce904644e9e72dc67324be11885b9cc9`
+  - `/compatibility_warning_codes/redaction_incomplete: unexpected 1`
+
+## 2026-12-02 - G1/G4 owner decision 2026-12-02: catalogue 0.3.0 groups controls by Zero Trust Assessment pillar (new 'pillar' field and per-pillar roll-up). Only catalogue_version and the baseline_assessment.json / coverage.json hashes change; every control result, evidence basis, correlation group, score, rank and the prioritisation.json hash are unchanged. ref-1-first-tenant NOT re-recorded: its source export is not present on this machine; re-run this script for it once data/test_tenant/ZeroTrustReport.zip is restored.
+- syn-logs: 3 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '9f5601ac32f49ea166f53bd30747bc1186b530abedfa6ca9e3f6cd434452ae8b' got 'af1689283d318ef6c89903ba7617c`
+  - `/analysis_output_hashes/coverage.json: expected '52ecdade8849ebb4fd5aeccb1d672109e3fd642ecba5fb2577ee3bcf3e71cca9' got '8ca3fb458586eb8cb3f0d8792a6c21c3cc829b4b`
+  - `/catalogue_version: expected '0.2.0' got '0.3.0'`
+- syn-logs-new-test: 3 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected 'ff633c302f8e35e9119fa819b721052f46fcf144c0d0f11eecf9f1815e775a12' got '7621ef549938ecd3d90e0155d7431`
+  - `/analysis_output_hashes/coverage.json: expected '3bd92d8d4bdb95055601b0d05a3439a4955dd3ffe0e8d715511268698f1772a6' got '39d08d4617b00ee5e20af43510478681ebbb463c`
+  - `/catalogue_version: expected '0.2.0' got '0.3.0'`
+- syn-no-logs-new-test: 3 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected 'e2d264338ff3a30f18ceb22d4715aa8f3e1bf8a02c9c7ca2df7e30a1c2d91847' got 'cbd559459edd28a835ae36181e3b2`
+  - `/analysis_output_hashes/coverage.json: expected '44e8304ab0a2f09582b1079989258663bc83708ca1363df5f3667257a8fd9030' got '65eda3e81bccc8288a9233d252aaed7fbdd14c28`
+  - `/catalogue_version: expected '0.2.0' got '0.3.0'`
+- syn-rich-licensed-like: 3 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected 'd262e1bd5feba338c0e875d21896be0013b97a20e3557117a9b9081644fd3ac9' got '8e0afbdc99c75db014bca25a4e86a`
+  - `/analysis_output_hashes/coverage.json: expected 'a475e75b8736787af0fc04f21dff8956502b0f81025eb5c4939b9a059163e0f2' got 'cfc496815597783212eed6569eb592890a5e9a94`
+  - `/catalogue_version: expected '0.2.0' got '0.3.0'`
+
+## 2026-12-09 - Baseline 0.4.0 approved by the product owner 2026-12-09: grouped only by the seven security areas; ORB-D12-05 moved to Infrastructure; AI opened with ORB-D17-01..04 built from the ten parked AI checks. The rich synthetic generator draws its export from the live baseline's check lists, so its random draw shifts with the new controls.
+- syn-logs: 11 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected 'af1689283d318ef6c89903ba7617c9a46ff21761386f8f602be9e9d921c64850' got '338bd7809f2dabf0d1ad0b2942057`
+  - `/analysis_output_hashes/compatibility.json: expected '44d41a8580bf581b0781cfe5c681936cf9744d95afd5afce17534404995a8db4' got '5ca097afa805fa0dd34884a6a1e2730190f`
+  - `/analysis_output_hashes/coverage.json: expected '8ca3fb458586eb8cb3f0d8792a6c21c3cc829b4b9c7952958080328157f2800b' got '4637ff1fa7275ed3f6bbdc677607b24295edd670`
+  - `/analysis_output_hashes/recommendations.json: expected 'bba3846ecf80f3e4ea9efe5673f92c3200c7acf22c5c484da7ff2b2c4ebd9c99' got 'fcde40d13f907cce9560f0607eac98156`
+  - `/catalogue_drift/missing: expected 330 got 340`
+  - `/catalogue_version: expected '0.3.0' got '0.4.0'`
+  - `/controls/ORB-D17-01: unexpected ['Insufficient evidence', 'none', '0/4']`
+  - `/controls/ORB-D17-02: unexpected ['Insufficient evidence', 'none', '0/2']`
+  - `/controls/ORB-D17-03: unexpected ['Insufficient evidence', 'none', '0/1']`
+  - `/controls/ORB-D17-04: unexpected ['Insufficient evidence', 'none', '0/3']`
+  - `/results_summary/Insufficient evidence: expected 63 got 67`
+- syn-logs-new-test: 11 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '7621ef549938ecd3d90e0155d7431d56620f1a1446ec906273a6665f1f480e30' got '1acf746acd4cfc9b29169b0f2847f`
+  - `/analysis_output_hashes/compatibility.json: expected '06d5dcc5dc16cf2f8a722710ee988756e6d3bca830f118cfe626fe6050b7a45b' got '64257808da31ff17a282cbec122c187a13e`
+  - `/analysis_output_hashes/coverage.json: expected '39d08d4617b00ee5e20af43510478681ebbb463c78f109c8096127452c9bd045' got '8a05a92ff1815dafb95c9acc662e591e13fef4cf`
+  - `/analysis_output_hashes/recommendations.json: expected 'bba3846ecf80f3e4ea9efe5673f92c3200c7acf22c5c484da7ff2b2c4ebd9c99' got 'fcde40d13f907cce9560f0607eac98156`
+  - `/catalogue_drift/missing: expected 330 got 340`
+  - `/catalogue_version: expected '0.3.0' got '0.4.0'`
+  - `/controls/ORB-D17-01: unexpected ['Insufficient evidence', 'none', '0/4']`
+  - `/controls/ORB-D17-02: unexpected ['Insufficient evidence', 'none', '0/2']`
+  - `/controls/ORB-D17-03: unexpected ['Insufficient evidence', 'none', '0/1']`
+  - `/controls/ORB-D17-04: unexpected ['Insufficient evidence', 'none', '0/3']`
+  - `/results_summary/Insufficient evidence: expected 63 got 67`
+- syn-no-logs-new-test: 11 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected 'cbd559459edd28a835ae36181e3b20f8a0b8d47f5a5859f75c3c52030f31d63d' got '506a075ae32d38625a16961c63985`
+  - `/analysis_output_hashes/compatibility.json: expected 'c228c16e0cb6d14f1d6e99395eb2fc95aa03acf26ebcd62eb2e93c17b31d1568' got '7cb755a0181ea97fa96227cd3bfec916faf`
+  - `/analysis_output_hashes/coverage.json: expected '65eda3e81bccc8288a9233d252aaed7fbdd14c282aadf5af2b93440ed5998985' got '820cbc6a70379d1434e1bf43cd3826a9b7198c1b`
+  - `/analysis_output_hashes/recommendations.json: expected '5a8675c876a9e3e1471097e9dcc1a14cb776b2c2f405d5e5bef14a590eac99b2' got '55c06dfc9d3e719485c76507d5b6d8073`
+  - `/catalogue_drift/missing: expected 331 got 341`
+  - `/catalogue_version: expected '0.3.0' got '0.4.0'`
+  - `/controls/ORB-D17-01: unexpected ['Insufficient evidence', 'none', '0/4']`
+  - `/controls/ORB-D17-02: unexpected ['Insufficient evidence', 'none', '0/2']`
+  - `/controls/ORB-D17-03: unexpected ['Insufficient evidence', 'none', '0/1']`
+  - `/controls/ORB-D17-04: unexpected ['Insufficient evidence', 'none', '0/3']`
+  - `/results_summary/Insufficient evidence: expected 63 got 67`
+- syn-rich-licensed-like: 68 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '8e0afbdc99c75db014bca25a4e86a77965d542e8dc0c10856427734e5295d997' got 'ddcbff1d389f0cedab571ee99f9d9`
+  - `/analysis_output_hashes/compatibility.json: expected '619de9f6ad9b1c77bb7fa56367bdb06da57c2bcd35c77d10e0ae0782f540e428' got '05f0d04b1507ff8f116fae55cd268476535`
+  - `/analysis_output_hashes/correlation.json: expected '274275c5b59580b9711f253950275c3df60b8e4b0704a553e27cd5116d7a48c5' got '7119d84082c8b1ddd4519708395de43ac2ec9`
+  - `/analysis_output_hashes/coverage.json: expected 'cfc496815597783212eed6569eb592890a5e9a944bd4328c497eeae4283060b7' got 'bf41b9ead07a6774b8c328879f868d076cfe4a54`
+  - `/analysis_output_hashes/evidence_quality.json: expected 'ce904644e9e72dc67324be11885b9cc94167d9cc226ba8b2f8ec91e00c642c74' got 'e5cdc8e4454b3aebdba258e85947ca94`
+  - `/analysis_output_hashes/findings_normalised.json: expected '2d405b736e7ae5b024649d1f88f3c5aeeb712e0b5f6b98b9ddb26c9017489314' got 'aeb2dbc9e84b41c0027a2500f6e50`
+  - `/analysis_output_hashes/manifest.json: expected '69fb0bd9159335ea976d2a4e5c257fd51e83456087fd4278f7a7dc5d82116c14' got 'f8eb78a84ff8ff26cb2eb7cb550d422db91ac349`
+  - `/analysis_output_hashes/prioritisation.json: expected '5f3c4d1cfc08dde143e273cbbce218aa684182693002e7992d69e5445c3f0cbe' got '740022ceacfeeacc920888385f92c235eb`
+  - `/analysis_output_hashes/recommendations.json: expected 'fb93e5eed17faa61e309761e4924096a7ecd816fb2bf603bb76180c44c0c6a43' got '1f31d23230c9560aa2ea7f19af48e3865`
+  - `/analysis_output_hashes/reconciliation.json: expected 'b8eb86008528d836d6d6d47a9568a18c89d4b7ece5c608ec48818104df6572ce' got '547ac2b0ae4866bd143d4f322fd8e05f99`
+  - `/analysis_output_hashes/test_data_sources.json: expected 'ee2274b9e4e2b8edcfe499f9eb3ea2e16b9b1a51a201a3cedff0e4dda54dd03c' got '37a383930ae1b0e0840ebd7b866fa09`
+  - `/by_evidence_state/evaluated_fail: expected 116 got 121`
+  - `/by_evidence_state/evaluated_pass: expected 184 got 188`
+  - `/by_evidence_state/not_assessed_service_not_connected: expected 15 got 16`
+  - `/by_status/Failed: expected 116 got 121`
+  - `/by_status/Passed: expected 184 got 188`
+  - `/by_status/Skipped: expected 40 got 41`
+  - `/catalogue_version: expected '0.3.0' got '0.4.0'`
+  - `/controls/ORB-D03-05: expected ['Baseline deviation', 'confirmed', '6/7'] got ['Baseline deviation', 'confirmed', '7/7']`
+  - `/controls/ORB-D05-09: expected ['Baseline deviation', 'confirmed', '6/6'] got ['Insufficient evidence', 'partial', '5/6']`
+  - `/controls/ORB-D10-03: expected ['Baseline deviation', 'confirmed', '15/16'] got ['Baseline deviation', 'confirmed', '14/16']`
+  - `/controls/ORB-D11-04: expected ['Baseline deviation', 'confirmed', '2/2'] got ['Baseline compliant', 'verified', '2/2']`
+  - `/controls/ORB-D12-03: expected ['Baseline deviation', 'confirmed', '12/13'] got ['Baseline deviation', 'confirmed', '13/13']`
+  - `/controls/ORB-D13-02: expected ['Baseline deviation', 'confirmed', '2/3'] got ['Baseline compliant', 'partial', '2/3']`
+  - `/controls/ORB-D17-01: unexpected ['Baseline deviation', 'confirmed', '3/4']`
+  - `/controls/ORB-D17-02: unexpected ['Insufficient evidence', 'partial', '1/2']`
+  - `/controls/ORB-D17-03: unexpected ['Baseline compliant', 'verified', '1/1']`
+  - `/controls/ORB-D17-04: unexpected ['Baseline deviation', 'confirmed', '3/3']`
+  - `/correlation_groups: expected [['SC-AUTHENTICATIONMETHODSPOLICY', 'evidenced_shared_configuration', ['ORB-D02-01', 'ORB-D02-04', 'ORB-D02-05', 'ORB-D02-07', 'OR`
+  - `/evidence_basis/35038: unexpected 'verified_config'`
+  - `/evidence_basis/35039: unexpected 'verified_config'`
+  - `/evidence_basis/35040: unexpected 'verified_config'`
+  - `/evidence_basis/41029: missing (expected 'verified_config')`
+  - `/evidence_basis/41032: missing (expected 'verified_config')`
+  - `/evidence_basis/41033: unexpected 'verified_config'`
+  - `/evidence_basis/41035: unexpected 'verified_config'`
+  - `/evidence_basis/41053: missing (expected 'verified_config')`
+  - `/evidence_basis/41059: unexpected 'verified_config'`
+  - `/evidence_basis/41211: expected 'verified_config' got 'retrieval_error'`
+  - `/evidence_basis/41214: expected 'retrieval_error' got 'verified_config'`
+  - ... 28 more
+
+## 2026-12-09 - Baseline 0.5.0/0.6.0 (owner trying the Baseline page 2026-12-09: a test control was added and retired). Controls and check lists are identical to 0.4.0; only the version and the retired-controls history differ.
+- syn-logs: 3 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '338bd7809f2dabf0d1ad0b2942057c9cafa436dba9180de3bdc09ad34aa582bb' got '60f2b689db5f220a128ec63ad4d9d`
+  - `/analysis_output_hashes/coverage.json: expected '4637ff1fa7275ed3f6bbdc677607b24295edd6701ed7de9b9148e69508b8d20d' got 'd79cec7605dca11c80cf5097e1c4b728f2bb2c6a`
+  - `/catalogue_version: expected '0.4.0' got '0.6.0'`
+- syn-logs-new-test: 3 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '1acf746acd4cfc9b29169b0f2847fa398e34e9de1452fc626c8779d74b72e121' got '4ae03d06d2e52a4ffd7c9ddbcecbf`
+  - `/analysis_output_hashes/coverage.json: expected '8a05a92ff1815dafb95c9acc662e591e13fef4cf110e9c0efdfb146fe1f7e1d3' got '99eb3d30987376dccb926b94f2d167265dd3bd11`
+  - `/catalogue_version: expected '0.4.0' got '0.6.0'`
+- syn-no-logs-new-test: 3 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected '506a075ae32d38625a16961c639858bc6139d961b65b5867cc9aa85c02dfd5ac' got '8b5044720577a9a05be3d3a0e7251`
+  - `/analysis_output_hashes/coverage.json: expected '820cbc6a70379d1434e1bf43cd3826a9b7198c1b2c85f4ee1460c18a23891c0c' got '7916f585cda7e02cbc0dcac302f66aa2feec6efb`
+  - `/catalogue_version: expected '0.4.0' got '0.6.0'`
+- syn-rich-licensed-like: 3 change(s)
+  - `/analysis_output_hashes/baseline_assessment.json: expected 'ddcbff1d389f0cedab571ee99f9d91087ad8f3d5e738ea288867189b272675d1' got '70d4f75fbfbe5eaf85c7752d80919`
+  - `/analysis_output_hashes/coverage.json: expected 'bf41b9ead07a6774b8c328879f868d076cfe4a5464927f8a6586b822d75b2076' got '24b98365c7be56706f37b322798e9f8ba9dbc46c`
+  - `/catalogue_version: expected '0.4.0' got '0.6.0'`

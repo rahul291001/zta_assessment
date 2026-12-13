@@ -1,0 +1,1219 @@
+{
+ "analysis_output_hashes": {
+  "baseline_assessment.json": "70d4f75fbfbe5eaf85c7752d8091942f21f1c3534dd54875057db4c365d4ed42",
+  "compatibility.json": "05f0d04b1507ff8f116fae55cd268476535df20444ee52fbe064edf2c4676645",
+  "correlation.json": "7119d84082c8b1ddd4519708395de43ac2ec9afdc3bec5ff2280e0a0e7ecf486",
+  "coverage.json": "24b98365c7be56706f37b322798e9f8ba9dbc46c2e2456ffac1676ffa42af70e",
+  "evidence_quality.json": "e5cdc8e4454b3aebdba258e85947ca94ab4c832912e548f40f85a3a502acf152",
+  "findings_normalised.json": "aeb2dbc9e84b41c0027a2500f6e50bf4c5e711e09b8cb9be103dfce76e0cd336",
+  "log_only_tests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "manifest.json": "f8eb78a84ff8ff26cb2eb7cb550d422db91ac3497ec6c5e8d2fd403c08e1ff81",
+  "prioritisation.json": "740022ceacfeeacc920888385f92c235ebb8fd8b049f67079c8d41cd23f3b896",
+  "raw_inventory.json": "729886dcf686b2ee06c8666b4bb93912129bf3ba84e32e8952d8babab1de67f8",
+  "recommendations.json": "1f31d23230c9560aa2ea7f19af48e3865eb47419546105642026258184d67ca8",
+  "reconciliation.json": "547ac2b0ae4866bd143d4f322fd8e05f99e3624307d74f7ae71fa31e6d250a6a",
+  "test_data_source_evidence.json": "b0a3e4648561846e4e6a4bc1b92e7317af0c4d5e16ce14bca3029505f14f3614",
+  "test_data_sources.json": "37a383930ae1b0e0840ebd7b866fa092ac3dcfec71b138b0de29d77e5f2a67c3"
+ },
+ "by_evidence_state": {
+  "evaluated_fail": 121,
+  "evaluated_pass": 188,
+  "not_assessed_licence": 25,
+  "not_assessed_service_not_connected": 16
+ },
+ "by_status": {
+  "Failed": 121,
+  "Passed": 188,
+  "Skipped": 41
+ },
+ "catalogue_drift": {
+  "missing": 0,
+  "unknown": {
+   "evaluated": [],
+   "not_evaluated": []
+  }
+ },
+ "catalogue_version": "0.6.0",
+ "compatibility_warning_codes": {
+  "redaction_incomplete": 1
+ },
+ "compatible": true,
+ "controls": {
+  "ORB-D01-01": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D01-02": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D01-03": [
+   "Baseline deviation",
+   "confirmed",
+   "8/8"
+  ],
+  "ORB-D01-04": [
+   "Baseline deviation",
+   "confirmed",
+   "4/4"
+  ],
+  "ORB-D02-01": [
+   "Baseline deviation",
+   "confirmed",
+   "5/6"
+  ],
+  "ORB-D02-02": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D02-03": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D02-04": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D02-05": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D02-06": [
+   "Baseline compliant",
+   "partial",
+   "3/4"
+  ],
+  "ORB-D02-07": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D02-08": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D03-01": [
+   "Insufficient evidence",
+   "none",
+   "0/2"
+  ],
+  "ORB-D03-02": [
+   "Insufficient evidence",
+   "none",
+   "0/1"
+  ],
+  "ORB-D03-03": [
+   "Baseline deviation",
+   "confirmed",
+   "2/3"
+  ],
+  "ORB-D03-04": [
+   "Baseline deviation",
+   "confirmed",
+   "4/5"
+  ],
+  "ORB-D03-05": [
+   "Baseline deviation",
+   "confirmed",
+   "7/7"
+  ],
+  "ORB-D03-06": [
+   "Baseline deviation",
+   "confirmed",
+   "3/4"
+  ],
+  "ORB-D03-07": [
+   "Baseline deviation",
+   "confirmed",
+   "6/6"
+  ],
+  "ORB-D04-01": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D04-02": [
+   "Baseline deviation",
+   "confirmed",
+   "5/5"
+  ],
+  "ORB-D04-03": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D04-04": [
+   "Baseline deviation",
+   "confirmed",
+   "4/4"
+  ],
+  "ORB-D05-01": [
+   "Baseline deviation",
+   "confirmed",
+   "5/5"
+  ],
+  "ORB-D05-02": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D05-03": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D05-04": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D05-05": [
+   "Baseline deviation",
+   "confirmed",
+   "7/7"
+  ],
+  "ORB-D05-06": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D05-07": [
+   "Baseline deviation",
+   "confirmed",
+   "3/3"
+  ],
+  "ORB-D05-08": [
+   "Baseline deviation",
+   "confirmed",
+   "8/8"
+  ],
+  "ORB-D05-09": [
+   "Insufficient evidence",
+   "partial",
+   "5/6"
+  ],
+  "ORB-D06-01": [
+   "Baseline deviation",
+   "confirmed",
+   "3/3"
+  ],
+  "ORB-D06-02": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D06-03": [
+   "Baseline deviation",
+   "confirmed",
+   "6/8"
+  ],
+  "ORB-D06-04": [
+   "Baseline compliant",
+   "partial",
+   "3/4"
+  ],
+  "ORB-D06-05": [
+   "Baseline compliant",
+   "verified",
+   "3/3"
+  ],
+  "ORB-D07-01": [
+   "Baseline compliant",
+   "partial",
+   "1/2"
+  ],
+  "ORB-D07-02": [
+   "Baseline compliant",
+   "verified",
+   "2/2"
+  ],
+  "ORB-D07-03": [
+   "Insufficient evidence",
+   "none",
+   "0/1"
+  ],
+  "ORB-D07-04": [
+   "Baseline deviation",
+   "confirmed",
+   "2/3"
+  ],
+  "ORB-D07-05": [
+   "Baseline deviation",
+   "confirmed",
+   "2/2"
+  ],
+  "ORB-D07-06": [
+   "Baseline deviation",
+   "confirmed",
+   "2/3"
+  ],
+  "ORB-D07-07": [
+   "Baseline deviation",
+   "confirmed",
+   "7/8"
+  ],
+  "ORB-D08-01": [
+   "Baseline deviation",
+   "confirmed",
+   "4/4"
+  ],
+  "ORB-D08-02": [
+   "Baseline deviation",
+   "confirmed",
+   "6/7"
+  ],
+  "ORB-D09-01": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D09-02": [
+   "Baseline compliant",
+   "verified",
+   "4/4"
+  ],
+  "ORB-D10-01": [
+   "Baseline deviation",
+   "confirmed",
+   "2/4"
+  ],
+  "ORB-D10-02": [
+   "Baseline deviation",
+   "confirmed",
+   "4/4"
+  ],
+  "ORB-D10-03": [
+   "Baseline deviation",
+   "confirmed",
+   "14/16"
+  ],
+  "ORB-D10-04": [
+   "Baseline deviation",
+   "confirmed",
+   "4/4"
+  ],
+  "ORB-D11-01": [
+   "Insufficient evidence",
+   "none",
+   "0/1"
+  ],
+  "ORB-D11-02": [
+   "Baseline compliant",
+   "verified",
+   "2/2"
+  ],
+  "ORB-D11-03": [
+   "Baseline deviation",
+   "confirmed",
+   "1/1"
+  ],
+  "ORB-D11-04": [
+   "Baseline compliant",
+   "verified",
+   "2/2"
+  ],
+  "ORB-D12-01": [
+   "Baseline deviation",
+   "confirmed",
+   "10/11"
+  ],
+  "ORB-D12-02": [
+   "Baseline deviation",
+   "confirmed",
+   "9/11"
+  ],
+  "ORB-D12-03": [
+   "Baseline deviation",
+   "confirmed",
+   "13/13"
+  ],
+  "ORB-D12-04": [
+   "Baseline deviation",
+   "confirmed",
+   "4/4"
+  ],
+  "ORB-D12-05": [
+   "Baseline deviation",
+   "confirmed",
+   "3/3"
+  ],
+  "ORB-D13-01": [
+   "Baseline deviation",
+   "confirmed",
+   "7/13"
+  ],
+  "ORB-D13-02": [
+   "Baseline compliant",
+   "partial",
+   "2/3"
+  ],
+  "ORB-D13-03": [
+   "Baseline deviation",
+   "confirmed",
+   "6/9"
+  ],
+  "ORB-D13-04": [
+   "Baseline deviation",
+   "confirmed",
+   "7/9"
+  ],
+  "ORB-D15-01": [
+   "Baseline deviation",
+   "confirmed",
+   "13/15"
+  ],
+  "ORB-D15-02": [
+   "Baseline deviation",
+   "confirmed",
+   "16/16"
+  ],
+  "ORB-D15-03": [
+   "Baseline deviation",
+   "confirmed",
+   "21/25"
+  ],
+  "ORB-D15-04": [
+   "Baseline deviation",
+   "confirmed",
+   "6/8"
+  ],
+  "ORB-D17-01": [
+   "Baseline deviation",
+   "confirmed",
+   "3/4"
+  ],
+  "ORB-D17-02": [
+   "Insufficient evidence",
+   "partial",
+   "1/2"
+  ],
+  "ORB-D17-03": [
+   "Baseline compliant",
+   "verified",
+   "1/1"
+  ],
+  "ORB-D17-04": [
+   "Baseline deviation",
+   "confirmed",
+   "3/3"
+  ]
+ },
+ "correlation_groups": [
+  [
+   "SC-AUTHENTICATIONMETHODSPOLICY",
+   "evidenced_shared_configuration",
+   [
+    "ORB-D02-01",
+    "ORB-D02-04",
+    "ORB-D02-05",
+    "ORB-D02-07",
+    "ORB-D02-08"
+   ]
+  ],
+  [
+   "SC-AUTHORIZATIONPOLICY",
+   "evidenced_shared_configuration",
+   [
+    "ORB-D01-01",
+    "ORB-D01-02",
+    "ORB-D01-03",
+    "ORB-D01-04",
+    "ORB-D06-01",
+    "ORB-D06-03",
+    "ORB-D07-04",
+    "ORB-D07-05",
+    "ORB-D07-06",
+    "ORB-D07-07"
+   ]
+  ],
+  [
+   "SC-CONDITIONALACCESS-POLICIES",
+   "evidenced_shared_configuration",
+   [
+    "ORB-D04-01",
+    "ORB-D04-02",
+    "ORB-D04-03",
+    "ORB-D04-04"
+   ]
+  ],
+  [
+   "SC-DEVICEREGISTRATIONPOLICY",
+   "evidenced_shared_configuration",
+   [
+    "ORB-D05-01",
+    "ORB-D05-03",
+    "ORB-D05-05",
+    "ORB-D05-06",
+    "ORB-D05-07",
+    "ORB-D05-08"
+   ]
+  ],
+  [
+   "TH-CONSENT",
+   "potential_common_weakness",
+   [
+    "ORB-D06-01"
+   ]
+  ],
+  [
+   "TH-EXTERNAL",
+   "potential_common_weakness",
+   [
+    "ORB-D07-04",
+    "ORB-D07-05"
+   ]
+  ]
+ ],
+ "evidence_basis": {
+  "21770": "verified_config",
+  "21771": "verified_config",
+  "21773": "verified_config",
+  "21774": "verified_config",
+  "21775": "verified_config",
+  "21776": "verified_config",
+  "21780": "verified_config",
+  "21783": "verified_config",
+  "21784": "verified_config",
+  "21786": "verified_config",
+  "21787": "verified_config",
+  "21788": "verified_config",
+  "21789": "verified_config",
+  "21791": "verified_config",
+  "21792": "verified_config",
+  "21793": "verified_config",
+  "21795": "verified_config",
+  "21796": "verified_config",
+  "21797": "verified_config",
+  "21798": "verified_config",
+  "21799": "verified_config",
+  "21800": "verified_config",
+  "21801": "verified_config",
+  "21802": "verified_config",
+  "21803": "verified_config",
+  "21804": "verified_config",
+  "21806": "verified_config",
+  "21807": "verified_config",
+  "21808": "verified_config",
+  "21809": "verified_config",
+  "21810": "verified_config",
+  "21811": "verified_config",
+  "21812": "verified_config",
+  "21815": "verified_config",
+  "21816": "verified_config",
+  "21817": "verified_config",
+  "21818": "verified_config",
+  "21819": "verified_config",
+  "21820": "verified_config",
+  "21821": "verified_config",
+  "21822": "verified_config",
+  "21823": "verified_config",
+  "21825": "verified_config",
+  "21828": "verified_config",
+  "21829": "verified_config",
+  "21830": "verified_config",
+  "21832": "verified_config",
+  "21833": "verified_config",
+  "21834": "verified_config",
+  "21835": "verified_config",
+  "21836": "verified_config",
+  "21837": "verified_config",
+  "21838": "verified_config",
+  "21840": "verified_config",
+  "21841": "verified_config",
+  "21842": "verified_config",
+  "21843": "verified_config",
+  "21844": "verified_config",
+  "21845": "verified_config",
+  "21846": "verified_config",
+  "21847": "verified_config",
+  "21848": "verified_config",
+  "21849": "verified_config",
+  "21851": "verified_config",
+  "21854": "verified_config",
+  "21855": "verified_config",
+  "21857": "verified_config",
+  "21858": "verified_config",
+  "21859": "verified_config",
+  "21860": "verified_config",
+  "21861": "verified_config",
+  "21862": "verified_config",
+  "21863": "verified_config",
+  "21864": "verified_config",
+  "21865": "verified_config",
+  "21866": "verified_config",
+  "21868": "verified_config",
+  "21869": "verified_config",
+  "21870": "verified_config",
+  "21872": "verified_config",
+  "21874": "no_evidence_captured",
+  "21875": "verified_config",
+  "21876": "verified_config",
+  "21877": "verified_config",
+  "21878": "verified_config",
+  "21881": "verified_config",
+  "21882": "verified_config",
+  "21883": "verified_config",
+  "21884": "verified_config",
+  "21886": "verified_config",
+  "21887": "verified_config",
+  "21888": "verified_config",
+  "21889": "verified_config",
+  "21890": "verified_config",
+  "21891": "verified_config",
+  "21892": "verified_config",
+  "21893": "verified_config",
+  "21894": "verified_config",
+  "21895": "verified_config",
+  "21897": "verified_config",
+  "21898": "verified_config",
+  "21899": "verified_config",
+  "21912": "verified_config",
+  "21929": "verified_config",
+  "21941": "verified_config",
+  "21953": "verified_config",
+  "21954": "verified_config",
+  "21955": "verified_config",
+  "21964": "verified_config",
+  "21985": "verified_config",
+  "21992": "verified_config",
+  "22072": "verified_config",
+  "22124": "verified_config",
+  "23183": "verified_config",
+  "24518": "verified_config",
+  "24540": "verified_config",
+  "24541": "verified_config",
+  "24542": "verified_config",
+  "24543": "verified_config",
+  "24545": "verified_config",
+  "24546": "verified_config",
+  "24547": "verified_config",
+  "24548": "verified_config",
+  "24549": "verified_config",
+  "24550": "verified_config",
+  "24551": "verified_config",
+  "24552": "verified_config",
+  "24553": "verified_config",
+  "24554": "verified_config",
+  "24555": "verified_config",
+  "24560": "verified_config",
+  "24561": "verified_config",
+  "24564": "verified_config",
+  "24568": "verified_config",
+  "24569": "verified_config",
+  "24570": "verified_config",
+  "24573": "verified_config",
+  "24574": "verified_config",
+  "24575": "verified_config",
+  "24690": "verified_config",
+  "24784": "verified_config",
+  "24824": "verified_config",
+  "24827": "verified_config",
+  "24871": "verified_config",
+  "25370": "verified_config",
+  "25371": "verified_config",
+  "25376": "verified_config",
+  "25377": "verified_config",
+  "25379": "verified_config",
+  "25380": "verified_config",
+  "25382": "verified_config",
+  "25383": "verified_config",
+  "25384": "verified_config",
+  "25391": "verified_config",
+  "25393": "verified_config",
+  "25394": "verified_config",
+  "25395": "verified_config",
+  "25396": "verified_config",
+  "25399": "verified_config",
+  "25400": "verified_config",
+  "25401": "verified_config",
+  "25403": "verified_config",
+  "25405": "verified_config",
+  "25406": "verified_config",
+  "25407": "verified_config",
+  "25408": "verified_config",
+  "25409": "verified_config",
+  "25410": "verified_config",
+  "25411": "verified_config",
+  "25412": "verified_config",
+  "25413": "verified_config",
+  "25415": "verified_config",
+  "25416": "verified_config",
+  "25419": "verified_config",
+  "25420": "verified_config",
+  "25422": "verified_config",
+  "25466": "verified_config",
+  "25480": "verified_config",
+  "25481": "verified_config",
+  "25533": "verified_config",
+  "25535": "verified_config",
+  "25537": "verified_config",
+  "25541": "verified_config",
+  "25543": "verified_config",
+  "25550": "verified_config",
+  "26879": "verified_config",
+  "26880": "verified_config",
+  "26881": "verified_config",
+  "26882": "verified_config",
+  "26885": "verified_config",
+  "26887": "verified_config",
+  "26888": "verified_config",
+  "26889": "verified_config",
+  "27000": "verified_config",
+  "27001": "verified_config",
+  "27002": "verified_config",
+  "27003": "verified_config",
+  "27004": "verified_config",
+  "27015": "verified_config",
+  "27016": "verified_config",
+  "27017": "verified_config",
+  "27018": "verified_config",
+  "27019": "verified_config",
+  "27020": "verified_config",
+  "27024": "verified_config",
+  "27028": "verified_config",
+  "35004": "retrieval_error",
+  "35006": "verified_config",
+  "35007": "verified_config",
+  "35008": "verified_config",
+  "35009": "verified_config",
+  "35010": "verified_config",
+  "35012": "verified_config",
+  "35013": "verified_config",
+  "35014": "verified_config",
+  "35017": "verified_config",
+  "35018": "retrieval_error",
+  "35020": "verified_config",
+  "35021": "verified_config",
+  "35023": "verified_config",
+  "35024": "verified_config",
+  "35025": "verified_config",
+  "35026": "verified_config",
+  "35027": "verified_config",
+  "35029": "verified_config",
+  "35032": "verified_config",
+  "35034": "verified_config",
+  "35035": "verified_config",
+  "35036": "verified_config",
+  "35038": "verified_config",
+  "35039": "verified_config",
+  "35040": "verified_config",
+  "35041": "verified_config",
+  "41002": "verified_config",
+  "41003": "verified_config",
+  "41004": "verified_config",
+  "41008": "verified_config",
+  "41009": "verified_config",
+  "41011": "verified_config",
+  "41012": "verified_config",
+  "41018": "verified_config",
+  "41019": "verified_config",
+  "41020": "verified_config",
+  "41022": "verified_config",
+  "41031": "verified_config",
+  "41033": "verified_config",
+  "41034": "verified_config",
+  "41035": "verified_config",
+  "41036": "verified_config",
+  "41039": "verified_config",
+  "41040": "verified_config",
+  "41041": "verified_config",
+  "41045": "verified_config",
+  "41049": "verified_config",
+  "41050": "verified_config",
+  "41051": "verified_config",
+  "41052": "verified_config",
+  "41054": "verified_config",
+  "41055": "verified_config",
+  "41059": "verified_config",
+  "41060": "verified_config",
+  "41061": "verified_config",
+  "41062": "verified_config",
+  "41080": "verified_config",
+  "41081": "verified_config",
+  "41083": "verified_config",
+  "41114": "verified_config",
+  "41116": "verified_config",
+  "41119": "verified_config",
+  "41121": "verified_config",
+  "41201": "verified_config",
+  "41202": "verified_config",
+  "41203": "verified_config",
+  "41204": "verified_config",
+  "41205": "verified_config",
+  "41206": "verified_config",
+  "41207": "verified_config",
+  "41208": "verified_config",
+  "41209": "verified_config",
+  "41210": "verified_config",
+  "41211": "retrieval_error",
+  "41212": "verified_config",
+  "41213": "verified_config",
+  "41214": "verified_config",
+  "41217": "verified_config",
+  "50001": "verified_config",
+  "51001": "verified_config",
+  "51013": "retrieval_error",
+  "51014": "verified_config",
+  "51015": "verified_config",
+  "51016": "verified_config",
+  "51018": "verified_config",
+  "51019": "verified_config",
+  "61002": "verified_config",
+  "61004": "verified_config",
+  "61005": "verified_config",
+  "61006": "verified_config",
+  "61008": "verified_config",
+  "61009": "verified_config",
+  "61011": "retrieval_error",
+  "61012": "verified_config",
+  "61014": "verified_config",
+  "61016": "verified_config",
+  "61017": "verified_config",
+  "61018": "verified_config",
+  "61021": "verified_config",
+  "61022": "verified_config",
+  "61023": "retrieval_error",
+  "61024": "verified_config"
+ },
+ "log_only": 0,
+ "prioritisation": {
+  "correlated": {
+   "backup": [
+    [
+     "ORB-D08-01",
+     0.7,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-02",
+     0.7,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D15-03",
+     0.6933,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D09-01",
+     0.688,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D03-06",
+     0.6213,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D17-01",
+     0.6213,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-03",
+     0.6121,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D15-02",
+     0.5988,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D03-04",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-04",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D11-03",
+     0.58,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D12-03",
+     0.5627,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D15-04",
+     0.5467,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D12-05",
+     0.4707,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-01",
+     0.46,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D12-04",
+     0.454,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D15-01",
+     0.4502,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D13-04",
+     0.4371,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D13-01",
+     0.3657,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D17-04",
+     0.3133,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D13-03",
+     0.2133,
+     "confirmed_deviation"
+    ]
+   ],
+   "buckets": {
+    "backup_issue": 50,
+    "compliant_verified": 188,
+    "evidence_gap_not_assessed": 41,
+    "evidence_gap_unable": 7,
+    "top_issue": 64
+   },
+   "top": [
+    [
+     "SC-AUTHORIZATIONPOLICY",
+     1.1617
+    ],
+    [
+     "SC-CONDITIONALACCESS-POLICIES",
+     1.0686
+    ],
+    [
+     "ORB-D03-03",
+     1.0
+    ],
+    [
+     "ORB-D03-05",
+     0.8929
+    ],
+    [
+     "SC-DEVICEREGISTRATIONPOLICY",
+     0.8876
+    ],
+    [
+     "ORB-D08-02",
+     0.7767
+    ],
+    [
+     "SC-AUTHENTICATIONMETHODSPOLICY",
+     0.7432
+    ],
+    [
+     "ORB-D03-07",
+     0.735
+    ],
+    [
+     "ORB-D12-01",
+     0.735
+    ],
+    [
+     "ORB-D12-02",
+     0.7211
+    ]
+   ],
+   "top_statement": "Top 10: 10 issues."
+  },
+  "individual": {
+   "backup": [
+    [
+     "ORB-D05-08",
+     0.735,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D12-01",
+     0.735,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D12-02",
+     0.7211,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D08-01",
+     0.7,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-02",
+     0.7,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D15-03",
+     0.6933,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D09-01",
+     0.688,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D07-07",
+     0.6457,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D03-06",
+     0.6213,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D17-01",
+     0.6213,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-03",
+     0.6121,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D05-01",
+     0.608,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D15-02",
+     0.5988,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D01-01",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D01-04",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-04",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D03-04",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D04-03",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D04-04",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-04",
+     0.588,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D11-03",
+     0.58,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-01",
+     0.568,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D12-03",
+     0.5627,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-07",
+     0.56,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-08",
+     0.56,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D15-04",
+     0.5467,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D01-03",
+     0.5125,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D12-05",
+     0.4707,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D10-01",
+     0.46,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D05-06",
+     0.455,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D07-04",
+     0.455,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D07-06",
+     0.455,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D12-04",
+     0.454,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D15-01",
+     0.4502,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D13-04",
+     0.4371,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D05-07",
+     0.4267,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D05-05",
+     0.4171,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D02-05",
+     0.376,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D13-01",
+     0.3657,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D05-03",
+     0.364,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D17-04",
+     0.3133,
+     "confirmed_deviation"
+    ],
+    [
+     "ORB-D13-03",
+     0.2133,
+     "confirmed_deviation"
+    ]
+   ],
+   "buckets": {
+    "backup_issue": 88,
+    "compliant_verified": 188,
+    "evidence_gap_not_assessed": 41,
+    "evidence_gap_unable": 7,
+    "top_issue": 26
+   },
+   "top": [
+    [
+     "ORB-D03-03",
+     1.0
+    ],
+    [
+     "ORB-D06-01",
+     0.9167
+    ],
+    [
+     "ORB-D03-05",
+     0.8929
+    ],
+    [
+     "ORB-D04-01",
+     0.875
+    ],
+    [
+     "ORB-D01-02",
+     0.86
+    ],
+    [
+     "ORB-D07-05",
+     0.86
+    ],
+    [
+     "ORB-D04-02",
+     0.85
+    ],
+    [
+     "ORB-D06-03",
+     0.7767
+    ],
+    [
+     "ORB-D08-02",
+     0.7767
+    ],
+    [
+     "ORB-D03-07",
+     0.735
+    ]
+   ],
+   "top_statement": "Top 10: 10 issues."
+  }
+ },
+ "redundant_controls": [],
+ "results_summary": {
+  "Baseline compliant": 15,
+  "Baseline deviation": 52,
+  "Insufficient evidence": 6
+ },
+ "schema_profile": "zta-3.x",
+ "tests": 350
+}

@@ -1,0 +1,117 @@
+{
+ "version": "1.0.0",
+ "validated_zta_versions": ["3.1.0"],
+ "status": "APPROVED WITH CONDITIONS - G3 owner decision 2026-11-28: only evidenced shared-configuration groups are scored as one issue; thematic groups stay potential; no padding; full backup list with reasons.",
+ "shared_configuration": {
+  "description": "Deviating tests in DIFFERENT controls that read the same Microsoft Graph configuration object (from ZTA per-test logs). Technical link: one policy object, one administrative surface. Root cause beyond that (e.g. never hardened) stays potential.",
+  "object_rules": [
+   {
+    "pattern": "^(?:policies/)?([a-z]+policy)(?:/|$)",
+    "key": "{1}"
+   },
+   {
+    "pattern": "^(legacy/policies)$",
+    "key": "{1}"
+   },
+   {
+    "pattern": "^settings$",
+    "key": "directorysettings"
+   },
+   {
+    "pattern": "^identity/conditionalaccess/policies",
+    "key": "conditionalaccess/policies"
+   },
+   {
+    "pattern": "^networkaccess/([a-z]+)",
+    "key": "networkaccess/{1}"
+   }
+  ],
+  "min_controls": 2,
+  "outcomes": [
+   "deviation",
+   "deviation_weak"
+  ],
+  "object_labels": {
+   "authorizationpolicy": "Tenant authorization policy (default user role permissions, guest and self-service settings)",
+   "authenticationmethodspolicy": "Authentication methods policy",
+   "deviceregistrationpolicy": "Device registration policy",
+   "crosstenantaccesspolicy": "Cross-tenant access policy",
+   "legacy/policies": "B2B management (external collaboration) policy",
+   "directorysettings": "Directory settings (password rule settings)",
+   "conditionalaccess/policies": "Conditional Access policies"
+  }
+ },
+ "thematic_hypotheses": [
+  {
+   "id": "TH-EXTERNAL",
+   "title": "External collaboration posture is permissive",
+   "tests": [
+    "21791",
+    "21822",
+    "21874",
+    "21792",
+    "21790",
+    "21793",
+    "21824",
+    "21821",
+    "21858"
+   ],
+   "min_deviating": 2,
+   "rationale": "Guest invitation, guest directory access, invitation domains, cross-tenant defaults, tenant restrictions and guest session policies together determine external exposure. They are configured on different objects, so a single root cause is not evidenced."
+  },
+  {
+   "id": "TH-PASSWORD",
+   "title": "Password policy not aligned with current guidance",
+   "tests": [
+    "21848",
+    "21850",
+    "21811",
+    "21847",
+    "21849"
+   ],
+   "min_deviating": 2,
+   "rationale": "Banned passwords, lockout and expiration are independent settings (directory settings, domains, users); grouped as one review topic, not a proven common cause."
+  },
+  {
+   "id": "TH-DEVICE-ADMIN",
+   "title": "Local administrator and device-recovery control on devices",
+   "tests": [
+    "21953",
+    "21955",
+    "21954"
+   ],
+   "min_deviating": 2,
+   "rationale": "LAPS deployment, local administrator role management and BitLocker key access all govern privileged access to devices; configured in different places."
+  },
+  {
+   "id": "TH-CONSENT",
+   "title": "Application consent governance",
+   "tests": [
+    "21776",
+    "21810",
+    "21809",
+    "21807"
+   ],
+   "min_deviating": 2,
+   "rationale": "User consent, resource-specific consent, the admin consent workflow and app registration rights together decide how applications obtain access to data."
+  }
+ ],
+ "corroboration": [
+  {
+   "id": "CO-ENTRA-RECOMMENDATIONS",
+   "source_test": "21866",
+   "column_pattern": "(?i)^display ?name$",
+   "row_rules": [
+    {
+     "pattern": "(?i)global admin",
+     "control": "ORB-D03-03"
+    },
+    {
+     "pattern": "(?i)consent",
+     "control": "ORB-D06-01"
+    }
+   ],
+   "explanation": "An unaddressed Microsoft Entra recommendation independently reports the same weakness."
+  }
+ ]
+}

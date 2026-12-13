@@ -1,0 +1,59 @@
+{
+ "version": "1.0.0",
+ "validated_zta_versions": ["3.1.0"],
+ "status": "APPROVED WITH CONDITIONS - G2 owner decision 2026-11-28 (see APPROVALS.md)",
+ "approval_conditions": [
+  "Use the 0.40 ZTA risk + 0.35 control tier + 0.25 degree of deviation formula.",
+  "Keep evidence confidence separate from the underlying security severity.",
+  "Exclude ZTA User Impact and Implementation Effort from severity.",
+  "Keep exposure and exploitability unscored unless reliable assessment evidence becomes available.",
+  "Make every score explainable and reproducible.",
+  "Preserve the distinction between confirmed deviations, insufficient evidence, not applicable and unable to determine.",
+  "Do not rank unconfirmed deviations as confirmed security failures."
+ ],
+ "severity_weights": {
+  "zta_risk": 0.4,
+  "baseline_tier": 0.35,
+  "degree_of_deviation": 0.25
+ },
+ "factor_scales": {
+  "zta_risk": {
+   "High": 1.0,
+   "Medium": 0.6,
+   "Low": 0.3
+  },
+  "baseline_tier": {
+   "mandatory": 1.0,
+   "recommended": 0.6,
+   "advanced": 0.3
+  }
+ },
+ "confidence_multipliers": {
+  "assurance": {
+   "confirmed": 1.0,
+   "low_confidence": 0.5
+  },
+  "applicability": {
+   "licence": 0.8,
+   "default": 1.0
+  }
+ },
+ "not_scored_factors": {
+  "exposure_exploitability": "ZTA output does not report affected-object counts, internet exposure or exploit availability consistently; the factor is left unscored for every item rather than guessed.",
+  "zta_user_impact": "TestImpact is labelled 'User Impact' in the ZTA report: disruption caused by the remediation, not severity. Shown for remediation planning only.",
+  "zta_implementation_effort": "TestImplementationCost is labelled 'Implementation Effort'. Shown for remediation planning only."
+ },
+ "issue_aggregation": {
+  "method": "max_plus_diminishing",
+  "beta": 0.15,
+  "decay": 0.5
+ },
+ "top_n": 10,
+ "top_eligibility": {
+  "requires_confirmed_deviation": true
+ },
+ "sensitivity": {
+  "weight_perturbation": 0.25,
+  "multiplier_perturbation": 0.1
+ }
+}

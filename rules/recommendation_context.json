@@ -1,0 +1,14 @@
+{
+ "version": "0.1.0",
+ "validated_zta_versions": ["3.1.0"],
+ "description": "Context rules: when a fact in the export changes how Microsoft's generic remediation should be read for this tenant. Facts are parsed from ZTA results (never assumed). Tenant-independent: conditions are evaluated per export.",
+ "rules": [
+  {
+   "id": "RC-GA-RATIO-SMALL-POPULATION",
+   "applies_to_tests": ["21813"],
+   "fact": {"name": "global_admin_count", "from_test": "21812", "regex": "Total number of Global Administrators:\\s*(\\d+)"},
+   "condition": {"op": "<", "value": 2},
+   "caveat": "The tenant has {value} Global Administrator(s) (ZTA test 21812). The ratio fails because the privileged population is very small, not because Global Administrators are over-assigned, so reducing them further does not apply. Address continuity first: the baseline expects more than one Global Administrator (for example a dedicated emergency-access account), then re-evaluate the ratio."
+  }
+ ]
+}
